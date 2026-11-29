@@ -89,7 +89,7 @@ var CSS=[
 'html body.template-product .js-product-form>.mk-info-row.mk-info-first{margin-top:18px!important;border-top:1px solid #e3e8ef;border-radius:12px 12px 0 0}',
 'html body.template-product .js-product-form>.mk-info-row.mk-info-last{border-radius:0 0 12px 12px;margin-bottom:16px!important}',
 'html body.template-product .js-product-form>.mk-g-rev,html body.template-product .js-product-form>#mk-share{display:none!important}',
-'.mk-after-desc{margin-top:28px}.mk-after-desc .mk-g-rev{display:block!important;margin:0 0 20px}.mk-after-desc #mk-share2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #e3e8ef;border-bottom:1px solid #e3e8ef}',
+'.mk-after-desc{margin-top:28px}.mk-after-desc .mk-g-rev{display:block!important;margin:0 0 20px!important;max-width:420px}.mk-after-desc #mk-share2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #e3e8ef;border-bottom:1px solid #e3e8ef}#mk-share2 .mk-share-title{font-size:14px;font-weight:700;color:#003d81}#mk-share2 .mk-share-btns{display:flex;gap:8px}#mk-share2 .mk-share-btns>a,#mk-share2 .mk-share-btns>button{display:inline-flex!important;align-items:center;gap:6px;height:36px;padding:0 14px!important;border:1.5px solid #004899!important;border-radius:999px!important;background:#fff!important;color:#004899!important;font:600 13px/1 inherit!important;text-decoration:none!important;cursor:pointer;width:auto!important;flex-direction:row!important}#mk-share2 svg{width:16px!important;height:16px!important;max-width:16px;flex:0 0 16px}#mk-share2 .mk-share-btns>a:hover,#mk-share2 .mk-share-btns>button:hover{background:#004899!important;color:#fff!important}',
 /* 6. filtros de categoría como chips */
 '@media (min-width:768px){html body.template-category label.checkbox-container{display:inline-flex!important;align-items:center;margin:0 6px 8px 0!important;padding:6px 12px!important;border:1.5px solid #cfe0f3;border-radius:999px;background:#fff;cursor:pointer;transition:all .15s}',
 'html body.template-category label.checkbox-container .checkbox-icon{display:none!important}html body.template-category label.checkbox-container .checkbox{padding:0!important;margin:0!important}',
@@ -132,12 +132,11 @@ function product(){
  var f=document.querySelector('.js-product-form');if(!f)return;
  var rows=[].filter.call(f.children,function(x){return x.classList.contains('form-row')&&/Env[ií]os a todo el pa[ií]s|Cambios y devoluciones|¿Dudas\?/.test(x.textContent)});
  rows.forEach(function(r,i){r.classList.add('mk-info-row');r.classList.toggle('mk-info-first',i===0);r.classList.toggle('mk-info-last',i===rows.length-1)});
- var desc=document.querySelector('.product-description');if(!desc||document.querySelector('.mk-after-desc'))return;
- var g=f.querySelector('.mk-g-rev'),sh=document.getElementById('mk-share');if(!g&&!sh)return;
- var box=document.createElement('div');box.className='mk-after-desc';
- if(g){var gc=g.cloneNode(true);gc.classList.remove('mk-g-side');gc.classList.add('mk-g-copy');box.appendChild(gc)}
- if(sh){var sc=sh.cloneNode(true);sc.id='mk-share2';[].forEach.call(sc.querySelectorAll('button,a'),function(b){var o=[].filter.call(sh.querySelectorAll('button,a'),function(x){return x.textContent.trim()===b.textContent.trim()})[0];if(o&&b.tagName==='BUTTON')b.addEventListener('click',function(ev){ev.preventDefault();o.click()})});box.appendChild(sc)}
- desc.appendChild(box);
+ var desc=document.querySelector('.product-description');if(!desc)return;
+ var box=document.querySelector('.mk-after-desc');if(!box){box=document.createElement('div');box.className='mk-after-desc';desc.appendChild(box)}
+ var g=f.querySelector('.mk-g-rev'),sh=document.getElementById('mk-share');
+ if(g&&!box.querySelector('.mk-g-copy')){var gc=g.cloneNode(true);gc.classList.remove('mk-g-side');gc.classList.add('mk-g-copy');box.insertBefore(gc,box.firstChild)}
+ if(sh&&!document.getElementById('mk-share2')){var sc=sh.cloneNode(true);sc.id='mk-share2';[].forEach.call(sc.querySelectorAll('button,a'),function(b){var o=[].filter.call(sh.querySelectorAll('button,a'),function(x){return x.textContent.trim()===b.textContent.trim()})[0];if(o&&b.tagName==='BUTTON')b.addEventListener('click',function(ev){ev.preventDefault();o.click()})});box.appendChild(sc)}
 }
 function quiz(){
  if(window.innerWidth<768||!document.body.classList.contains('template-category'))return;
