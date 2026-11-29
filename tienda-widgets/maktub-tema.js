@@ -70,3 +70,93 @@ try{(function(){var st=document.createElement("style");st.textContent="html body
 
 /* mk-home-celeste: títulos dentro de la franja celeste (redes, beneficios) y opiniones en celeste */
 try{(function(){if(!document.body||!document.body.classList.contains("template-home"))return;var st=document.createElement("style");st.textContent='html body.template-home #mk-social-home,html body.template-home .js-home-sections-container>[data-store="banner-services"]:not(#mk-x),html body.template-home #mk-home-reviews{background:#e4eff9!important;padding-top:44px!important;padding-bottom:44px!important}html body.template-home #mk-social-home .mk-social-band,html body.template-home [data-store="banner-services"] .section-informative-banners,html body.template-home #mk-home-reviews .nube-box{background:transparent!important}html body.template-home #mk-social-home .mk-social-band,html body.template-home [data-store="banner-services"] .section-informative-banners{padding-top:8px!important;padding-bottom:0!important;margin-top:0!important}html body.template-home #mk-home-reviews .nube-box .nube-column{background:#fff!important}html body.template-home #mk-social-home h2,html body.template-home [data-store="banner-services"] h2,html body.template-home #mk-home-reviews h2{margin-top:0!important}@media (max-width:767px){html body.template-home #mk-social-home,html body.template-home .js-home-sections-container>[data-store="banner-services"]:not(#mk-x),html body.template-home #mk-home-reviews{padding-top:32px!important;padding-bottom:32px!important}}';document.head.appendChild(st)})()}catch(e){window.console&&console.warn("mk-home-celeste",e)}
+
+/* mk-auditoria-2911: mejoras de la auditoría gráfica del 29/11 */
+try{(function(){
+var CSS=[
+/* 3. ritmo de fondos en el inicio: blanco de base, celeste en beneficios / opiniones / redes */
+'html body.template-home{background:#fff!important}',
+'html body.template-home .js-home-sections-container>[data-store="home-brands"]:not(#mk-x){background:transparent!important}',
+'html body.template-home a.mk-cat{border:1px solid #e3e8ef!important;box-shadow:0 2px 8px rgba(0,72,153,.05)!important}',
+/* 4. íconos de línea */
+'.mk-ico{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e8f1fb;color:#004899;flex:0 0 auto}',
+'.mk-ico svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
+'a.mk-cat .mk-ico{width:72px;height:72px;margin:0 auto 10px}a.mk-cat .mk-ico svg{width:36px;height:36px}',
+'[data-store="banner-services"] .service-item .mk-ico{width:48px;height:48px}[data-store="banner-services"] .service-item .mk-ico svg{width:24px;height:24px}',
+'@media (max-width:767px){a.mk-cat .mk-ico{width:60px;height:60px}a.mk-cat .mk-ico svg{width:30px;height:30px}}',
+/* 2. ficha: envíos, cambios y dudas agrupados en un solo recuadro */
+'html body.template-product .js-product-form>.mk-info-row{margin:0!important;padding:10px 14px!important;background:#f7f9fc;border:1px solid #e3e8ef;border-top:0}',
+'html body.template-product .js-product-form>.mk-info-row.mk-info-first{margin-top:18px!important;border-top:1px solid #e3e8ef;border-radius:12px 12px 0 0}',
+'html body.template-product .js-product-form>.mk-info-row.mk-info-last{border-radius:0 0 12px 12px;margin-bottom:16px!important}',
+'html body.template-product .js-product-form>.mk-g-rev,html body.template-product .js-product-form>#mk-share{display:none!important}',
+'.mk-after-desc{margin-top:28px}.mk-after-desc .mk-g-rev{display:block!important;margin:0 0 20px}.mk-after-desc #mk-share2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #e3e8ef;border-bottom:1px solid #e3e8ef}',
+/* 6. filtros de categoría como chips */
+'@media (min-width:768px){html body.template-category label.checkbox-container{display:inline-flex!important;align-items:center;margin:0 6px 8px 0!important;padding:6px 12px!important;border:1.5px solid #cfe0f3;border-radius:999px;background:#fff;cursor:pointer;transition:all .15s}',
+'html body.template-category label.checkbox-container .checkbox-icon{display:none!important}html body.template-category label.checkbox-container .checkbox{padding:0!important;margin:0!important}',
+'html body.template-category label.checkbox-container .checkbox-text{font-size:13px!important;font-weight:600;color:#003d81!important;padding:0!important}',
+'html body.template-category label.checkbox-container:hover{border-color:#004899}',
+'html body.template-category label.checkbox-container:has(input:checked){background:#004899;border-color:#004899}html body.template-category label.checkbox-container:has(input:checked) .checkbox-text{color:#fff!important}}',
+/* 8. textos más legibles */
+'html body .mk-product-tag{font-size:11.5px!important}',
+'html body .mk-card-size{font-size:12.5px!important;color:#3d4f63!important}',
+'html body .mk-sub{font-size:13px!important;color:#46607d!important}',
+'html body .mk-w-acc-desc{font-size:13px!important;color:#44566b!important}',
+'html body .mk-w-quiz-step,html body .mk-w-quiz-sub{color:#46607d!important}'
+].join('');
+var st=document.createElement('style');st.id='mk-auditoria-2911';st.textContent=CSS;document.head.appendChild(st);
+
+var P=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'};
+var IC={
+ te:P('<path d="M4 9h12v4a6 6 0 0 1-12 0z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M8 3c0 1.5 1 1.5 1 3M11 3c0 1.5 1 1.5 1 3"/><path d="M3 20h14"/>'),
+ mate:P('<path d="M7 9c-1.8 1.4-3 3.6-3 6a6 6 0 0 0 12 0c0-2.4-1.2-4.6-3-6"/><path d="M7 9h6"/><path d="M14 9l4-6.5"/><path d="M17 2l2 1.2"/>'),
+ gin:P('<path d="M5 3h14l-6 9v7"/><path d="M8.5 21h7"/><path d="M7 6h10"/><circle cx="15.5" cy="4.5" r="0"/><path d="M14 3l3-2"/>'),
+ endulz:P('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>'),
+ combo:P('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>'),
+ acc:P('<circle cx="9" cy="14" r="5"/><path d="M12.5 10.5L20 3"/><path d="M7 14h4M9 12v4"/>'),
+ kit:P('<path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>'),
+ rituales:P('<path d="M12 3c-4 4-4 10 0 18 4-8 4-14 0-18z"/>'),
+ chat:P('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+ card:P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'),
+ clock:P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+ truck:P('<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>')
+};
+function catKey(t){t=(t||'').toLowerCase();if(/t[eé] en hebras|blends? de t/.test(t))return'te';if(/mate/.test(t))return'mate';if(/gin|bot[aá]nic|trago/.test(t))return'gin';if(/endulz|stevia/.test(t))return'endulz';if(/combo/.test(t))return'combo';if(/accesor/.test(t))return'acc';if(/kit|emprend/.test(t))return'kit';if(/ritual/.test(t))return'rituales';return null}
+function svcKey(t){t=(t||'').toLowerCase();if(/atenci/.test(t))return'chat';if(/pago/.test(t))return'card';if(/despacho|24/.test(t))return'clock';if(/env[ií]o/.test(t))return'truck';return null}
+function swap(img,key){if(!img||!key||img.dataset.mkIco)return;var s=document.createElement('span');s.className='mk-ico';s.innerHTML=IC[key];img.dataset.mkIco='1';img.style.display='none';img.parentNode.insertBefore(s,img)}
+function icons(){
+ document.querySelectorAll('a.mk-cat').forEach(function(a){if(a.querySelector('.mk-ico'))return;swap(a.querySelector('img'),catKey(a.getAttribute('title')||a.textContent))});
+ document.querySelectorAll('[data-store="banner-services"] .service-item').forEach(function(s){if(s.querySelector('.mk-ico'))return;var h=s.querySelector('h3');swap(s.querySelector('img'),svcKey(h&&h.textContent))});
+}
+function product(){
+ if(!document.body.classList.contains('template-product'))return;
+ var f=document.querySelector('.js-product-form');if(!f)return;
+ var rows=[].filter.call(f.children,function(x){return x.classList.contains('form-row')&&/Env[ií]os a todo el pa[ií]s|Cambios y devoluciones|¿Dudas\?/.test(x.textContent)});
+ rows.forEach(function(r,i){r.classList.add('mk-info-row');r.classList.toggle('mk-info-first',i===0);r.classList.toggle('mk-info-last',i===rows.length-1)});
+ var desc=document.querySelector('.product-description');if(!desc||document.querySelector('.mk-after-desc'))return;
+ var g=f.querySelector('.mk-g-rev'),sh=document.getElementById('mk-share');if(!g&&!sh)return;
+ var box=document.createElement('div');box.className='mk-after-desc';
+ if(g){var gc=g.cloneNode(true);gc.classList.remove('mk-g-side');gc.classList.add('mk-g-copy');box.appendChild(gc)}
+ if(sh){var sc=sh.cloneNode(true);sc.id='mk-share2';[].forEach.call(sc.querySelectorAll('button,a'),function(b){var o=[].filter.call(sh.querySelectorAll('button,a'),function(x){return x.textContent.trim()===b.textContent.trim()})[0];if(o&&b.tagName==='BUTTON')b.addEventListener('click',function(ev){ev.preventDefault();o.click()})});box.appendChild(sc)}
+ desc.appendChild(box);
+}
+function quiz(){
+ if(window.innerWidth<768||!document.body.classList.contains('template-category'))return;
+ var q=document.querySelector('.mk-w-quiz-cat');if(!q||q.dataset.mkFold)return;q.dataset.mkFold='1';
+ q.classList.add('mk-fold');var b=document.createElement('button');b.type='button';b.className='mk-fold-btn';
+ b.innerHTML='<span class="mk-fold-ic">?</span><span class="mk-fold-tx"><b>¿No sabés cuál elegir?</b>Hacé el test · 20 segundos</span><span class="mk-fold-go">›</span>';
+ b.addEventListener('click',function(){q.classList.remove('mk-fold');b.remove()});q.insertBefore(b,q.firstChild);
+}
+/* 1. Maktubito nunca encima de la barra inferior ni de la barra de compra en el celular */
+function lift(){
+ if(window.innerWidth>767)return;
+ var L=null;document.querySelectorAll('[class*="ElfsightPortalNest"] > div').forEach(function(h){var r=h.shadowRoot;if(r&&!L)L=r.querySelector('[class*="launcher-floating-container__Container"]')});
+ if(!L)return;
+ var top=window.innerHeight;['.mk-bnav','#mk-sbuy.mk-sbuy-show'].forEach(function(s){var e=document.querySelector(s);if(!e)return;var c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden')return;var r=e.getBoundingClientRect();if(r.height>0&&r.top<window.innerHeight&&r.top<top)top=r.top});
+ var cur=parseFloat(L.dataset.mkLift||'0');var r=L.getBoundingClientRect();if(!r.height)return;
+ var need=Math.max(0,Math.ceil(r.bottom+cur-(top-10)));
+ if(need!==cur){L.dataset.mkLift=need;L.style.setProperty('translate','0 '+(-need)+'px','important');L.style.setProperty('transition','translate .25s ease','important')}
+}
+function run(){try{icons()}catch(e){}try{product()}catch(e){}try{quiz()}catch(e){}}
+var k=0;(function w(){run();if(++k<40)setTimeout(w,400)})();
+setInterval(function(){try{lift()}catch(e){}},500);
+})()}catch(e){window.console&&console.warn("mk-auditoria-2911",e)}
