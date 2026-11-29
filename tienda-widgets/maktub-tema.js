@@ -81,9 +81,9 @@ var CSS=[
 /* 4. íconos de línea */
 '.mk-ico{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e8f1fb;color:#004899;flex:0 0 auto}',
 '.mk-ico svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
-'a.mk-cat .mk-ico{width:72px;height:72px;margin:0 auto 10px}a.mk-cat .mk-ico svg{width:36px;height:36px}',
+'html body a.mk-cat{grid-template-rows:auto auto!important;height:auto!important}html body a.mk-cat .mk-ico{width:60px!important;height:60px!important;min-height:60px!important;margin:0 auto 8px!important;justify-self:center;align-self:center}html body a.mk-cat .mk-ico svg{width:30px!important;height:30px!important}',
 '[data-store="banner-services"] .service-item .mk-ico{width:48px;height:48px}[data-store="banner-services"] .service-item .mk-ico svg{width:24px;height:24px}',
-'@media (max-width:767px){a.mk-cat .mk-ico{width:60px;height:60px}a.mk-cat .mk-ico svg{width:30px;height:30px}}',
+'@media (max-width:767px){html body a.mk-cat .mk-ico{width:52px!important;height:52px!important;min-height:52px!important}html body a.mk-cat .mk-ico svg{width:26px!important;height:26px!important}}',
 /* 2. ficha: envíos, cambios y dudas agrupados en un solo recuadro */
 'html body.template-product .js-product-form>.mk-info-row{margin:0!important;padding:10px 14px!important;background:#f7f9fc;border:1px solid #e3e8ef;border-top:0}',
 'html body.template-product .js-product-form>.mk-info-row.mk-info-first{margin-top:18px!important;border-top:1px solid #e3e8ef;border-radius:12px 12px 0 0}',
@@ -108,7 +108,7 @@ var st=document.createElement('style');st.id='mk-auditoria-2911';st.textContent=
 var P=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'};
 var IC={
  te:P('<path d="M4 9h12v4a6 6 0 0 1-12 0z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M8 3c0 1.5 1 1.5 1 3M11 3c0 1.5 1 1.5 1 3"/><path d="M3 20h14"/>'),
- mate:P('<path d="M7 9c-1.8 1.4-3 3.6-3 6a6 6 0 0 0 12 0c0-2.4-1.2-4.6-3-6"/><path d="M7 9h6"/><path d="M14 9l4-6.5"/><path d="M17 2l2 1.2"/>'),
+ mate:P('<path d="M6.5 9.5h9"/><path d="M7.5 9.5C5.3 11 4 13 4 15.5 4 19 7 21.5 11 21.5s7-2.5 7-6c0-2.5-1.3-4.5-3.5-6"/><path d="M7 9.5c0-1.4 1.8-2.5 4-2.5s4 1.1 4 2.5"/><path d="M13 8l4-6"/><path d="M16 2h3"/>'),
  gin:P('<path d="M5 3h14l-6 9v7"/><path d="M8.5 21h7"/><path d="M7 6h10"/><circle cx="15.5" cy="4.5" r="0"/><path d="M14 3l3-2"/>'),
  endulz:P('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>'),
  combo:P('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>'),
