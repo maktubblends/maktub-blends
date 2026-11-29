@@ -167,7 +167,7 @@ var raw=(m.textContent||'').replace(/\s+/g,' ').trim();var P=raw.split(' · ').m
 var href=(m.querySelector('a')||{}).getAttribute?m.querySelector('a')&&m.querySelector('a').getAttribute('href'):null;
 var st=document.createElement('style');st.id='mk-adbar-ticker';st.textContent=
 'html body .js-topbar.section-topbar{padding:9px 0!important}'+
-'html body .js-topbar .adbar-message{display:none!important}'+
+'html body .js-topbar .adbar-message{display:none!important}'+'@media (min-width:768px){html body .js-topbar .row>.col-md-6{flex:1 1 auto!important;max-width:none!important}html body .js-topbar .row>.text-right{display:none!important}}'+
 '.mk-ticker{position:relative;overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}'+
 '.mk-ticker-track{display:flex;width:max-content;animation:mkticker var(--mkd,40s) linear infinite}'+
 '.mk-ticker:hover .mk-ticker-track{animation-play-state:paused}'+
