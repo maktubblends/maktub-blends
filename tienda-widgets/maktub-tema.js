@@ -133,7 +133,7 @@ function lift(){
 }
 function run(){try{product()}catch(e){}try{quiz()}catch(e){}}
 var k=0;(function w(){run();if(++k<40)setTimeout(w,400)})();
-var lq=0,lt=0;function lq1(){if(lq)return;lq=1;requestAnimationFrame(function(){lq=0;try{lift()}catch(e){}})}window.addEventListener('scroll',lq1,{passive:true});window.addEventListener('resize',lq1);(function lw(){if(!document.hidden)lq1();setTimeout(lw,++lt<30?500:2500)})();
+var lq=0,lt=0;function lq1(){if(lq)return;lq=1;requestAnimationFrame(function(){lq=0;try{lift()}catch(e){}})}window.addEventListener('scroll',lq1,{passive:true});window.addEventListener('resize',lq1);(function lw(){if(!document.hidden){try{lift()}catch(e){}}setTimeout(lw,++lt<30?500:2500)})();
 })()}catch(e){window.console&&console.warn("mk-auditoria-2911",e)}
 
 /* mk-adbar-ticker: barra de anuncios con los mensajes circulando en continuo (izquierda a derecha), texto más grande */
