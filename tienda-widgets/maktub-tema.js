@@ -168,17 +168,18 @@ var href=(m.querySelector('a')||{}).getAttribute?m.querySelector('a')&&m.querySe
 var st=document.createElement('style');st.id='mk-adbar-ticker';st.textContent=
 'html body .js-topbar.section-topbar{padding:9px 0!important}'+
 'html body .js-topbar .adbar-message{display:none!important}'+'@media (min-width:768px){html body .js-topbar .row{flex-wrap:nowrap!important}html body .js-topbar .row>.col-md-6{flex:1 1 0!important;min-width:0!important;max-width:none!important}html body .js-topbar .row>.text-left{flex:0 0 auto!important;width:auto!important;max-width:none!important}html body .js-topbar .row>.text-right{display:none!important}}'+
-'.mk-ticker{position:relative;overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}'+
+'.mk-ticker{display:block;text-decoration:none!important;position:relative;overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}'+
 '.mk-ticker-track{display:flex;width:max-content;animation:mkticker var(--mkd,40s) linear infinite}'+
 '.mk-ticker:hover .mk-ticker-track{animation-play-state:paused}'+
 '.mk-ticker-i{flex:0 0 auto;padding:0 28px;color:#fff!important;font-size:15px;font-weight:700;letter-spacing:.02em;line-height:22px;white-space:nowrap;text-decoration:none!important}'+
 '.mk-ticker-i:after{content:"\\2022";margin-left:56px;color:rgba(255,255,255,.55)}'+
-'@keyframes mkticker{from{transform:translateX(-50%)}to{transform:translateX(0)}}'+
+'.mk-ticker .mk-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}'+'@keyframes mkticker{from{transform:translateX(-50%)}to{transform:translateX(0)}}'+
 '@media (max-width:767px){.mk-ticker-i{font-size:13.5px;padding:0 18px}.mk-ticker-i:after{margin-left:36px}}';
 document.head.appendChild(st);
-var t=document.createElement('div');t.className='mk-ticker';t.setAttribute('aria-label',P.join(' · '));
+var t=document.createElement(href?'a':'div');t.className='mk-ticker';if(href)t.href=href;
+var sr=document.createElement('span');sr.className='mk-sr';sr.textContent=P.join(' · ');t.appendChild(sr);
 var tr=document.createElement('div');tr.className='mk-ticker-track';tr.setAttribute('aria-hidden','true');
-function item(x){var e=document.createElement(href?'a':'span');if(href)e.href=href;e.className='mk-ticker-i';e.textContent=x;return e}
+function item(x){var e=document.createElement('span');e.className='mk-ticker-i';e.textContent=x;return e}
 var reps=Math.max(2,Math.ceil(6/P.length));for(var k=0;k<2;k++)for(var r=0;r<reps;r++)P.forEach(function(x){tr.appendChild(item(x))});
 t.appendChild(tr);m.parentNode.insertBefore(t,m);
 requestAnimationFrame(function(){var w=tr.scrollWidth/2;tr.style.setProperty('--mkd',Math.max(20,Math.round(w/45))+'s')});
