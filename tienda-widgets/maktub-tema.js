@@ -152,8 +152,8 @@ function lift(){
  if(!L)return;
  var top=window.innerHeight;['.mk-bnav','#mk-sbuy.mk-sbuy-show'].forEach(function(s){var e=document.querySelector(s);if(!e)return;var c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden')return;var r=e.getBoundingClientRect();if(r.height>0&&r.top<window.innerHeight&&r.top<top)top=r.top});
  var cur=parseFloat(L.dataset.mkLift||'0');var r=L.getBoundingClientRect();if(!r.height)return;
- var need=Math.max(0,Math.ceil(r.bottom+cur-(top-10)));
- if(need!==cur){L.dataset.mkLift=need;L.style.setProperty('translate','0 '+(-need)+'px','important');L.style.setProperty('transition','translate .25s ease','important')}
+ var need=Math.min(220,Math.max(0,Math.ceil(r.bottom+cur-(top-10))));
+ if(Math.abs(need-cur)>1){L.dataset.mkLift=need;L.style.setProperty('translate','0 '+(-need)+'px','important')}
 }
 function run(){try{icons()}catch(e){}try{product()}catch(e){}try{quiz()}catch(e){}}
 var k=0;(function w(){run();if(++k<40)setTimeout(w,400)})();
