@@ -74,7 +74,7 @@ try{(function(){
 var CSS=[
 /* 3. ritmo de fondos en el inicio: blanco de base, celeste en beneficios / opiniones / redes */
 'html body.template-home{background:#fff!important}',
-'html body.template-home .js-home-sections-container>[data-store="home-brands"]:not(#mk-x){background:transparent!important}',
+
 'html body.template-home a.mk-cat{border:1px solid #e3e8ef!important;box-shadow:0 2px 8px rgba(0,72,153,.05)!important}',
 /* 4. íconos de línea */
 '.mk-ico{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e8f1fb;color:#004899;flex:0 0 auto}',
