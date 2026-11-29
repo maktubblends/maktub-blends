@@ -103,24 +103,25 @@ var CSS=[
 ].join('');
 var st=document.createElement('style');st.id='mk-auditoria-2911';st.textContent=CSS;document.head.appendChild(st);
 
-var P=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'};
-var IC={
- te:P('<path d="M4 9h12v4a6 6 0 0 1-12 0z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M8 3c0 1.5 1 1.5 1 3M11 3c0 1.5 1 1.5 1 3"/><path d="M3 20h14"/>'),
- mate:P('<path d="M6.5 9.5h9"/><path d="M7.5 9.5C5.3 11 4 13 4 15.5 4 19 7 21.5 11 21.5s7-2.5 7-6c0-2.5-1.3-4.5-3.5-6"/><path d="M7 9.5c0-1.4 1.8-2.5 4-2.5s4 1.1 4 2.5"/><path d="M13 8l4-6"/><path d="M16 2h3"/>'),
- gin:P('<path d="M5 3h14l-6 9v7"/><path d="M8.5 21h7"/><path d="M7 6h10"/><circle cx="15.5" cy="4.5" r="0"/><path d="M14 3l3-2"/>'),
- endulz:P('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>'),
- combo:P('<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>'),
- acc:P('<circle cx="9" cy="14" r="5"/><path d="M12.5 10.5L20 3"/><path d="M7 14h4M9 12v4"/>'),
- kit:P('<path d="M3 8l9-5 9 5-9 5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/>'),
- rituales:P('<path d="M12 3c-4 4-4 10 0 18 4-8 4-14 0-18z"/>'),
- chat:P('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
- card:P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>'),
- clock:P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
- truck:P('<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>')
-};
-function catKey(t){t=(t||'').toLowerCase();if(/t[eé] en hebras|blends? de t/.test(t))return'te';if(/mate/.test(t))return'mate';if(/gin|bot[aá]nic|trago/.test(t))return'gin';if(/endulz|stevia/.test(t))return'endulz';if(/combo/.test(t))return'combo';if(/accesor/.test(t))return'acc';if(/kit|emprend/.test(t))return'kit';if(/ritual/.test(t))return'rituales';return null}
-function svcKey(t){t=(t||'').toLowerCase();if(/atenci/.test(t))return'chat';if(/pago/.test(t))return'card';if(/despacho|24/.test(t))return'clock';if(/env[ií]o/.test(t))return'truck';return null}
-function swap(img,key){if(!img||!key||img.dataset.mkIco)return;var s=document.createElement('span');s.className='mk-ico';s.innerHTML=IC[key];img.dataset.mkIco='1';img.style.display='none';img.parentNode.insertBefore(s,img)}
+function product(){
+ if(!document.body.classList.contains('template-product'))return;
+ var f=document.querySelector('.js-product-form');if(!f)return;
+ var rows=[].filter.call(f.children,function(x){return x.classList.contains('form-row')&&/Env[ií]os a todo el pa[ií]s|Cambios y devoluciones|¿Dudas\?/.test(x.textContent)});
+ rows.forEach(function(r,i){r.classList.add('mk-info-row');r.classList.toggle('mk-info-first',i===0);r.classList.toggle('mk-info-last',i===rows.length-1)});
+ var desc=document.querySelector('.product-description');if(!desc)return;
+ var box=document.querySelector('.mk-after-desc');if(!box){box=document.createElement('div');box.className='mk-after-desc';desc.appendChild(box)}
+ var g=f.querySelector('.mk-g-rev'),sh=document.getElementById('mk-share');
+ if(g&&!box.querySelector('.mk-g-copy')){var gc=g.cloneNode(true);gc.className='mk-g-copy';box.insertBefore(gc,box.firstChild)}
+ if(sh&&!document.getElementById('mk-share2')){var sc=sh.cloneNode(true);sc.id='mk-share2';[].forEach.call(sc.querySelectorAll('button,a'),function(b){var o=[].filter.call(sh.querySelectorAll('button,a'),function(x){return x.textContent.trim()===b.textContent.trim()})[0];if(o&&b.tagName==='BUTTON')b.addEventListener('click',function(ev){ev.preventDefault();o.click()})});box.appendChild(sc)}
+}
+function quiz(){
+ if(window.innerWidth<768||!document.body.classList.contains('template-category'))return;
+ var q=document.querySelector('.mk-w-quiz-cat');if(!q||q.dataset.mkFold)return;q.dataset.mkFold='1';
+ q.classList.add('mk-fold');var b=document.createElement('button');b.type='button';b.className='mk-fold-btn';
+ b.innerHTML='<span class="mk-fold-ic">?</span><span class="mk-fold-tx"><b>¿No sabés cuál elegir?</b>Hacé el test · 20 segundos</span><span class="mk-fold-go">›</span>';
+ b.addEventListener('click',function(){q.classList.remove('mk-fold');b.remove()});q.insertBefore(b,q.firstChild);
+}
+/* 1. Maktubito nunca encima de la barra inferior ni de la barra de compra en el celular */
 function lift(){
  if(window.innerWidth>767)return;
  var L=null;document.querySelectorAll('[class*="ElfsightPortalNest"] > div').forEach(function(h){var r=h.shadowRoot;if(r&&!L)L=r.querySelector('[class*="launcher-floating-container__Container"]')});
