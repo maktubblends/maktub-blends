@@ -214,7 +214,7 @@ var css=''
 /* 12. botón Comprar en productos sin variantes */
 +'html body .js-item-product .item-actions:has(form.js-product-form){visibility:visible!important;position:static!important;transform:none!important;opacity:1!important;order:99;margin:auto 0 12px!important;width:100%!important;padding:0 12px!important;height:auto!important;display:block!important}html body .js-product-container:has(>.item-actions form.js-product-form)>.item-description{flex:0 0 auto!important}html body .js-item-product .item-actions:has(form.js-product-form)>div:not(:first-child){display:none!important}html body .js-item-product .item-actions:has(form.js-product-form)>div:first-child{flex:0 0 100%!important;max-width:100%!important;padding:0 8px!important}'
 /* 14. modo de preparación */
-+'html body .mk-prep hr{margin:44px 0!important;border:0!important;border-top:1px solid #cfdcea!important;height:0!important}html body .mk-prep .mk-prep-sec{border-top:1px dashed #d6e2ef;padding-top:16px!important;margin-top:18px!important}html body .mk-prep h3[id^=mk-preparar]{margin-top:8px!important}'
++'html body .mk-prep hr{margin:4px 0 24px!important;border:0!important;border-top:1px solid #cfdcea!important;height:0!important}html body .mk-prep .mk-prep-sec{border-top:1px dashed #d6e2ef;padding-top:16px!important;margin-top:18px!important}html body .mk-prep h3[id^=mk-preparar]{margin-top:8px!important}'
 /* 15. club */
 +'html body .mk-club-intro{text-align:center;font-size:16px!important;line-height:1.5;max-width:760px;margin:0 auto 22px!important;color:#1f3550}'
 /* 16. números del inicio */
