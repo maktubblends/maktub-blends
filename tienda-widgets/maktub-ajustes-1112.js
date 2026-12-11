@@ -22,7 +22,7 @@ var css=""
 /* 8. Stevia: quienes compraron también llevaron */
 +"#mk-stevia-rel .mk-sr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1200px;margin:0 auto;padding:0 16px}#mk-stevia-rel .js-item-product{width:auto!important;max-width:none!important;flex:none!important;padding:0!important}@media(max-width:767px){#mk-stevia-rel .mk-sr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}"
 /* 10. FAQ: marco del buscador y título de los botones */
-+"html body .mk-faq-search input[type=search]{border:2px solid #004899!important}html body .mk-faq-search input[type=search]:focus{border-color:#004899!important;outline:2px solid #66B2E4!important;outline-offset:2px}html body .mk-faq-search .mk-faq-chips-t{display:block!important;margin:8px 0 4px!important;font-size:22px!important;line-height:1.25!important;font-weight:800!important;color:#000!important;text-align:center!important}html body .mk-faq-search .mk-faq-chips-d{display:block!important;margin:0 auto 14px!important;max-width:560px;font-size:15px!important;line-height:1.45!important;color:#4a5866!important;text-align:center!important}";
++"html body .mk-faq-search input[type=search]{border:2px solid #004899!important}html body .mk-faq-search input[type=search]:focus{border-color:#004899!important;outline:2px solid #66B2E4!important;outline-offset:2px}html body .mk-faq-search:before{content:none!important;display:none!important}html body .mk-faq-search .mk-faq-chips-t{display:block!important;margin:8px 0 4px!important;font-size:22px!important;line-height:1.25!important;font-weight:800!important;color:#000!important;text-align:center!important}html body .mk-faq-search .mk-faq-chips-d{display:block!important;margin:0 auto 14px!important;max-width:560px;font-size:15px!important;line-height:1.45!important;color:#4a5866!important;text-align:center!important}";
 var st=d.createElement("style");st.id="mk-ajustes-1112";st.textContent=css;(d.head||d.documentElement).appendChild(st);
 
 function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -101,7 +101,6 @@ function faq(){
   if(P!=="/preguntasfrecuentes/")return true;
   var ch=d.querySelector(".mk-faq-search .mk-faq-chips");if(!ch)return false;
   if(!d.querySelector(".mk-faq-chips-t")){
-    [].forEach.call(d.querySelectorAll(".mk-content-body p"),function(p){if(!p.closest(".mk-faq-search")&&/^Eleg[ií] un tema para ver las preguntas/.test(p.textContent.trim()))p.style.setProperty("display","none","important")});
     ch.parentNode.insertBefore(el("h2","mk-faq-chips-t","¿Sobre qué tenés dudas?"),ch);
     ch.parentNode.insertBefore(el("p","mk-faq-chips-d","Elegí un tema para ver solo esas preguntas, o tocá «Todas las opciones» para verlas completas."),ch)}
   return true}
