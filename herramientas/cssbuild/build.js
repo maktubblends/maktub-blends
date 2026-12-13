@@ -41,7 +41,7 @@ function scopeSel(sel, sc) {
         const hi = tagIdx('html') >= 0 ? tagIdx('html') : pseudoRoot;
         if (hi >= 0) { complex.insertAfter(nodes[hi], sp.pseudo({ value: ':where', nodes: [sp.selector({ nodes: [sp.pseudo({ value: ':has', nodes: [sp.selector({ nodes: [sp.combinator({ value: '>' }), sp.tag({ value: 'body' }), sp.className({ value: sc.body.slice(1) })] })] })] })] })); return; }
         complex.prepend(sp.combinator({ value: ' ' }));
-        complex.prepend(sp.pseudo({ value: ':where', nodes: [sp.selector({ nodes: [sp.tag({ value: 'body' }), sp.className({ value: sc.body.slice(1) })] })] }));
+        complex.prepend(sp().astSync(':where(html:has(>body' + sc.body + '))').first.first);
       } else {
         const hi = tagIdx('html') >= 0 ? tagIdx('html') : pseudoRoot;
         const cond = sp().astSync(':where(html' + sc.html + ')').first.first;
