@@ -71,6 +71,7 @@ for (const e of ORDER) {
   }
   out += `/*${b.id || h}${sc ? ' [' + sc + ']' : ''}*/` + css + '\n';
 }
+out += ':root{--mk-css:1}\n';
 fs.writeFileSync('maktub-estilos.css', out);
 fs.writeFileSync('hashes.json', JSON.stringify(used));
 console.log('bytes', out.length, 'bloques', used.length);
