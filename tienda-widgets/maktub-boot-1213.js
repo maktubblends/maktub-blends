@@ -2,7 +2,7 @@
 (function(){try{
 var h=document.documentElement;
 var st=document.createElement("style");st.id="mk-boot-1213";
-st.textContent="html.mk-wait body{opacity:0!important}html body{transition:opacity .2s ease}";
+st.textContent="html body{transition:opacity .2s ease}";
 (document.head||h).appendChild(st);
 h.classList.add("mk-wait");
 var done=false,quiet=null,max=null,mo=null;
