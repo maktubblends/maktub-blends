@@ -151,4 +151,8 @@ html body.template-category:not(.mk-cat-done) :is(.category-banner,.category-ban
 @keyframes mk-catrel{to{visibility:visible}}
 /* Ficha de producto en celular: la imagen de la galería quedaba con alto 0 (regla heredada le quitaba el alto) */
 @media(max-width:767px){html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #single-product .js-swiper-product .swiper-slide>.js-product-slide-link{height:262px!important;max-height:262px!important;padding-bottom:0!important;overflow:hidden}}
+/* Panel del Club en celular: más compacto (sin la lista de beneficios) */
+@media(max-width:767px){html body #mk-pop .mk-pop-body ul{display:none!important}}
+/* Tarjetas de producto: fondo suave mientras cargan las fotos (evita el recuadro blanco vacío) */
+html body .js-item-product .js-product-item-image-container-private{background:#f4f6f9}
 :root{--mk-css:1}
