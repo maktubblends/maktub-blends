@@ -1,6 +1,14 @@
 /* Anti-salto 14/12/2026: lugar reservado para lo que arman los scripts */
 html body .js-topbar.section-topbar{min-height:32px}
 @media(min-width:768px){html body .js-topbar.section-topbar{min-height:40px}}
-html body.template-category>div.mt-4>section{transition:opacity .2s ease}
-html body.template-category:not(.mk-cat-done)>div.mt-4>section{opacity:0;animation:mk-rv .2s 1.6s forwards}
-@keyframes mk-rv{to{opacity:1}}
+html body:is(.template-category,.template-search) .js-product-table .js-item-product .item-description{min-height:190px}
+@media(min-width:768px){html body:is(.template-category,.template-search) .js-product-table .js-item-product .item-description{min-height:220px}}
+/* Banner de categoría: lugar reservado hasta que el script lo mueve al título */
+html body.template-category:has([data-store=category-banner]) [data-store=category-banner]:not([data-store=page-title]>*){display:none!important}
+html body.template-category:has([data-store=category-banner]) [data-store=page-title]:not(:has(>.category-banner))::before{content:"";display:block;width:100%;aspect-ratio:4.706;margin:0 auto 20px;border-radius:12px}
+html:has(link[rel=canonical][href$="/mate/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:3.967}
+html:has(link[rel=canonical][href$="/tragos/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.8}
+html:has(link[rel=canonical][href$="/accesorios/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.286}
+html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.248}
+html:has(link[rel=canonical][href$="/endulzantes/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.528}
+html body.template-category [data-store=category-banner]+.container .category-banner-header{margin-top:-60px!important}
