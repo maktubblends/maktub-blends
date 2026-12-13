@@ -147,6 +147,6 @@ html body.template-category .mk-w-quiz-cat:not([data-mk-fold])>*{visibility:hidd
 @keyframes mk-qrel{to{height:auto;overflow:visible}}@keyframes mk-qrel2{to{visibility:visible}}
 @media(min-width:768px){html body.template-category .mk-w-quiz-cat:not([data-mk-fold]){height:92px}}
 /* Categorías: el contenido aparece de una vez cuando los scripts terminan de armarlo (tope 2,8 s) */
-html body.template-category:not(.mk-cat-done) :is(.category-banner,.category-banner-header,.js-category-controls,.category-body){visibility:hidden;animation:mk-catrel 0s 2.8s forwards}
+html body.template-category:not(.mk-cat-done) :is(.category-banner,.category-banner-header,.js-category-controls){visibility:hidden;animation:mk-catrel 0s 2.8s forwards}
 @keyframes mk-catrel{to{visibility:visible}}
 :root{--mk-css:1}
