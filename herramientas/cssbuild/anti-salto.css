@@ -12,6 +12,8 @@ html:has(link[rel=canonical][href$="/accesorios/"]) body.template-category [data
 html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.248}
 html:has(link[rel=canonical][href$="/endulzantes/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.528}
 html body.template-category [data-store=category-banner]+.container .category-banner-header{margin-top:-60px!important}
-/* Listado de categoría: lugar del cuestionario y desplegable que arma el script antes de las tarjetas */
-html body.template-category .category-body .col>.js-product-table:first-child{margin-top:131px}
-@media(min-width:768px){html body.template-category .category-body .col>.js-product-table:first-child{margin-top:118px}}
+/* Cuestionario de categoría: nace plegado (como queda al final) para que el listado no baje y suba */
+html body.template-category .mk-w-quiz-cat:not([data-mk-fold]){height:72px;overflow:hidden;padding:4px 0 18px!important;animation:mk-qrel 0s 4s forwards}
+html body.template-category .mk-w-quiz-cat:not([data-mk-fold])>*{visibility:hidden;animation:mk-qrel2 0s 4s forwards}
+@keyframes mk-qrel{to{height:auto;overflow:visible}}@keyframes mk-qrel2{to{visibility:visible}}
+@media(min-width:768px){html body.template-category .mk-w-quiz-cat:not([data-mk-fold]){height:92px}}
