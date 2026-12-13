@@ -1,0 +1,6 @@
+/* Anti-salto 14/12/2026: lugar reservado para lo que arman los scripts */
+html body .js-topbar.section-topbar{min-height:32px}
+@media(min-width:768px){html body .js-topbar.section-topbar{min-height:40px}}
+html body.template-category>div.mt-4>section{transition:opacity .2s ease}
+html body.template-category:not(.mk-cat-done)>div.mt-4>section{opacity:0;animation:mk-rv .2s 1.6s forwards}
+@keyframes mk-rv{to{opacity:1}}
