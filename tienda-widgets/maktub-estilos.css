@@ -141,4 +141,7 @@ html:has(link[rel=canonical][href$="/accesorios/"]) body.template-category [data
 html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.248}
 html:has(link[rel=canonical][href$="/endulzantes/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.528}
 html body.template-category [data-store=category-banner]+.container .category-banner-header{margin-top:-60px!important}
+/* Listado de categoría: lugar del cuestionario y desplegable que arma el script antes de las tarjetas */
+html body.template-category .category-body .col>.js-product-table:first-child{margin-top:131px}
+@media(min-width:768px){html body.template-category .category-body .col>.js-product-table:first-child{margin-top:118px}}
 :root{--mk-css:1}
