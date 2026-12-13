@@ -155,4 +155,10 @@ html body.template-category:not(.mk-cat-done) :is(.category-banner,.category-ban
 @media(max-width:767px){html body #mk-pop .mk-pop-body ul{display:none!important}}
 /* Tarjetas de producto: fondo suave mientras cargan las fotos (evita el recuadro blanco vacío) */
 html body .js-item-product .js-product-item-image-container-private{background:#f4f6f9}
+/* Celular = PC: ruta de navegación, etiquetas de sabor y tabla comparativa visibles */
+@media(max-width:767px){
+html body:not(#a):not(#b) .template-product .section-single-product .breadcrumbs{display:block!important}
+html body:not(#mk):not(#mk23):not(#mk24) .js-item-product .mk-product-tag:nth-child(n+2){display:inline-flex!important}
+html body #mk-compare-kits>.mk-table-wrap{display:block!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
 :root{--mk-css:1}
