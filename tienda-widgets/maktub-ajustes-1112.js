@@ -2,8 +2,8 @@
 (function(){try{
 var d=document,P=location.pathname.replace(/\/?$/,"/");
 var css=""
-/* 1. Inicio: sin la frase debajo de "Lo que dicen quienes nos eligen" */
-+"#mk-home-reviews #mk-review-intro>p{display:none!important}"
+/* 1. Inicio: sin "★★★★★ Opiniones reales de clientes que ya compraron" (queda la frase de la sección) */
++"html body.template-home:not(#mk):not(#mk36) #mk-home-reviews .mk-review-summary{display:none!important}"
 /* 2. Pie: sin la frase de la dirección encima del mapa */
 +"footer #mk-fmap>p{display:none!important}"
 /* 3. Celular: mapa igual que en PC */
