@@ -53,7 +53,7 @@ function scopeSel(sel, sc) {
   }).processSync(sel);
 }
 
-let out = '/* Maktub Blends: estilos de la tienda cargados desde la cabecera. Generado por cssbuild/build.js */\n';
+let out = '/* Maktub Blends: estilos de la tienda cargados desde la cabecera. Generado por cssbuild/build.js */\n/*css-avanzado*/' + fs.readFileSync('csscode.css', 'utf8') + '\n';
 const used = [];
 for (const e of ORDER) {
   const [h, sc] = Array.isArray(e) ? e : [e, null];
