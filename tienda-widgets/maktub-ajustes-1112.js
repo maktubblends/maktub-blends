@@ -36,7 +36,7 @@ function gRev(){
   var sp=d.getElementById("single-product");if(!sp)return false;
   var w=el("section","mk-gpr");w.id="mk-g-rev-prod";
   w.appendChild(el("h2","mk-g-rev-t products-section-title","Lo que dicen de Maktub en Google"));
-  w.appendChild(el("div","mk-g-rev-head",'<span class="mk-g-rev-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="mk-g-rev-st">★★★★★</span><b>5,0</b><span>· 47 reseñas en Google</span>'));
+  w.appendChild(el("div","mk-g-rev-head",'<span class="mk-g-rev-g"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span><span class="mk-g-rev-st">★★★★★</span><b>5,0</b><span>· 49 reseñas en Google</span>'));
   var row=el("div","mk-g-rev-row");
   G.forEach(function(r){var c=el("article","mk-g-rev-c");c.appendChild(el("div","mk-g-rev-st","★★★★★"));var p=el("p");p.textContent="“"+r[1]+"”";c.appendChild(p);var f=el("div","mk-g-rev-ft");var n=el("b");n.textContent=r[0];f.appendChild(n);f.appendChild(el("span","mk-g-rev-src","Reseña de Google"));c.appendChild(f);row.appendChild(c)});
   w.appendChild(row);
