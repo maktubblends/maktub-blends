@@ -114,3 +114,5 @@ html body #mk-kit-paths .mk-audit-links a{background:#fc0!important;color:#003d8
 html body #mk-kit-paths .mk-audit-links a:hover,html body #mk-kit-paths .mk-audit-links a:focus-visible{background:#ffd633!important}
 html body:not(#a) #mk-kit-paths details#mk-compare-bundles>summary,html body:not(#a) #mk-kit-paths details#mk-compare-kits>summary{font-weight:700!important}
 html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #mk-compare-kits>summary,html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #mk-compare-bundles>summary{font-weight:700!important}
+/* Filtros de categoría: los productos que no coinciden se ocultan (antes la regla display:flex!important los dejaba visibles) */
+html body:is(.template-home,.template-category,.template-search) .js-item-product[style*="display: none"],html body:is(.template-home,.template-category,.template-search) .js-item-product[style*="display:none"]{display:none!important}
