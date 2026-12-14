@@ -1,0 +1,51 @@
+#mk-offer-clock .mk-clock-tag
+#mk-offer-clock .mk-clock-copy
+#mk-offer-clock .mk-clock-grid
+#mk-offer-clock .mk-clock-number
+#mk-offer-clock .mk-clock-label
+#mk-offer-clock .mk-clock-date
+.template-home #mk-offer-clock .mk-clock-copy
+.template-home #mk-offer-clock .mk-clock-number
+.template-home #mk-offer-clock .mk-clock-label
+#mk-offer-clock .mk-clock-grid
+#mk-offer-clock .mk-clock-copy
+#mk-offer-clock .mk-clock-date
+#mk-offer-clock .mk-clock-label,#mk-offer-clock .mk-clock-number
+.template-home #mk-offer-clock .mk-clock-tag
+.template-home #mk-offer-clock .mk-clock-copy
+.template-home #mk-offer-clock .mk-clock-grid
+.template-home #mk-offer-clock .mk-clock-number
+.template-home #mk-offer-clock .mk-clock-label
+.template-home #mk-offer-clock .mk-clock-date
+#mk-offer-clock .mk-clock-copy,#mk-offer-clock .mk-clock-date
+#mk-offer-clock .mk-clock-tag
+#mk-offer-clock .mk-clock-grid
+#mk-offer-clock .mk-clock-grid>div
+#mk-offer-clock .mk-clock-number
+#mk-offer-clock .mk-clock-label
+#mk-offer-clock .mk-clock-tag
+#mk-offer-clock .mk-clock-grid
+#mk-offer-clock .mk-clock-grid>div
+#mk-offer-clock .mk-clock-number
+#mk-offer-clock .mk-clock-label
+#mk-offer-clock .mk-clock-tag
+#mk-map .mk-map-frame
+#mk-map .mk-map-dir
+#mk-map .mk-map-wa
+#mk-map .mk-map-frame
+#mk-map.mk-map-wide
+.mk-map-wrap
+.mk-map-wrap #mk-map
+.mk-map-wrap
+#mk-map.mk-map-wide .mk-map-frame
+#mk-map .mk-map-frame
+#mk-map .mk-map-pin
+#mk-map .mk-map-pin:after
+#mk-map .mk-map-label
+#mk-map .mk-map-open
+#mk-map .mk-map-attr
+#mk-map .mk-map-static:hover .mk-map-open
+#mk-offer-clock .mk-clock-copy,#mk-offer-clock .mk-clock-date
+#mk-offer-clock .mk-clock-tag
+#mk-offer-clock .mk-clock-number
+#mk-offer-clock .mk-clock-label
