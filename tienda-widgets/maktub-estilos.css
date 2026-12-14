@@ -279,4 +279,7 @@ html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:ha
 @keyframes mk-ph{to{height:0}}
 /* QA-07: en escritorio solo el carrusel de escritorio desde el primer pintado (evita dos flechas por lado al iniciar) */
 @media(min-width:768px){html body [data-store=home-slider] .js-home-mobile-slider-visibility{display:none!important}}
+/* Rituales: el recuadro nace con su alto final mientras el script lo rearma (evita que crezca y empuje la grilla) */
+html body #mk-ritual-paths:not(.mk-rit){min-height:423px;visibility:hidden}
+@media(min-width:768px){html body #mk-ritual-paths:not(.mk-rit){min-height:218px}}
 :root{--mk-css:1}
