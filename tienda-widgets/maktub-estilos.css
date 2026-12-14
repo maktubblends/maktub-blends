@@ -235,4 +235,7 @@ html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page 
 @media(max-width:767px){html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page section.user-content:not(.mk-editorial){height:3100px}}
 html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page section.user-content:not(.mk-editorial){height:2850px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
 @media(max-width:767px){html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page section.user-content:not(.mk-editorial){height:4600px}}
+/* Blog: reservar el alto del listado para que el pie no se mueva al armarse */
+html:has(link[rel=canonical][href$="/blog/"]) body.template-blog section.blog-page{min-height:1300px}
+@media(max-width:767px){html:has(link[rel=canonical][href$="/blog/"]) body.template-blog section.blog-page{min-height:2500px}}
 :root{--mk-css:1}
