@@ -1,0 +1,26 @@
+Código quitado del pie del tema (Personalizar diseño > código personalizado del pie) el 14/12/2026.
+Se guarda por si hay que recuperarlo.
+
+=== 1. Script mk-remove-accessories-info-20261128 (borraba el bloque de texto SEO de /accesorios/) ===
+<script id="mk-remove-accessories-info-20261128">(function(){if(!/^\/accesorios\/?$/.test(location.pathname))return;function remove(){var blocks=document.querySelectorAll(".mk-cat-seo");for(var i=0;i<blocks.length;i++){var h=blocks[i].querySelector("h2");if(h&&h.textContent.trim()==="Accesorios para té, mate y bebidas"){blocks[i].remove();return true}}return false}if(remove())return;var o=new MutationObserver(function(){if(remove())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true});})();</script>
+
+=== 2. Script mk-remove-category-info-20261128 (borraba los bloques SEO de /te/, /mate/, /tragos/, /kit-emprendedor/) ===
+<script id="mk-remove-category-info-20261128">(function(){if(!/^\/(te|mate|tragos|kit-emprendedor)\/?$/.test(location.pathname))return;function remove(){var es=document.querySelectorAll(".mk-cat-seo");if(!es.length)return false;es.forEach(function(e){e.remove()});return true}if(remove())return;var o=new MutationObserver(function(){if(remove())o.disconnect()});o.observe(document.documentElement,{childList:true,subtree:true});})();</script>
+(Los textos que esos scripts borraban los armaba maktub-tema.min.js; ese bloque también se quitó. Está en el historial de git: commit anterior a "Limpieza del pie del tema".)
+
+=== 3. Reglas CSS de #mk-gift-home (dentro de <style id="mk-tema-sello">; ningún script crea ese bloque) ===
+#mk-gift-home{max-width:1100px;margin:28px auto;padding:0 16px}
+#mk-gift-home .mk-gift-box{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:20px;background:#004899;color:#fff;box-shadow:0 8px 24px rgba(0,40,83,.15)}
+#mk-gift-home .mk-gift-ico{font-size:40px;line-height:1}
+#mk-gift-home .mk-gift-txt{flex:1;min-width:0}
+#mk-gift-home h2{margin:0 0 4px!important;font-size:22px!important;font-weight:800!important;color:#fff!important}
+#mk-gift-home p{margin:0;font-size:15px;line-height:1.45;color:#e7f0fb}
+#mk-gift-home .mk-gift-btn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#fc0;color:#111!important;font-weight:400;text-decoration:none!important}
+(y, en celular) #mk-gift-home .mk-gift-box{flex-wrap:wrap;padding:20px}  #mk-gift-home .mk-gift-btn{width:100%;justify-content:center}
+
+=== 4. Relleno superior de Preparación y Club en celular (ahora el encabezado ocupa su lugar y no hace falta) ===
+html body.mk-prep-page{padding-top:var(--mk-prep-head-height,160px)!important}
+html body.mk-club-page{padding-top:var(--mk-club-head-height,160px)!important}
+
+=== 5. Dentro del script mk-club-header-space (medía el alto del encabezado y lo publicaba en una variable que ya nadie usa) ===
+var h=document.querySelector("header.js-head-main");if(!h)return;function z(){document.documentElement.style.setProperty("--mk-"+k+"-head-height",Math.ceil(h.getBoundingClientRect().height)+"px")}z();if(window.ResizeObserver)new ResizeObserver(z).observe(h);window.addEventListener("resize",z)
