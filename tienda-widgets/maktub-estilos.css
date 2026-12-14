@@ -166,4 +166,10 @@ html body #mk-compare-kits>.mk-table-wrap{display:block!important;overflow-x:aut
 html body:not(#a):not(#b) footer .mk-mcols>.mk-mcol:nth-child(-n+2){display:block!important}
 html body:not(#a):not(#b) footer .element-footer>.col>.footer-menu{display:none!important}
 }
+/* Categoría en celular: reservar el espacio del quiz y del filtro (136 px) hasta que aparezcan, para que la grilla no salte */
+@media(max-width:767px){
+html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet)){position:relative}
+html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet))::before{content:"";display:block;height:136px}
+html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet)) .mk-w-quiz-section{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none}
+}
 :root{--mk-css:1}
