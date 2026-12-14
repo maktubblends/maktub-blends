@@ -242,4 +242,5 @@ html body #mk-kit-paths details>summary{font-weight:700!important}
 html body #mk-kit-paths .mk-audit-links a{background:#fc0!important;color:#003d81!important;border-color:#fc0!important}
 html body #mk-kit-paths .mk-audit-links a:hover,html body #mk-kit-paths .mk-audit-links a:focus-visible{background:#ffd633!important}
 html body:not(#a) #mk-kit-paths details#mk-compare-bundles>summary,html body:not(#a) #mk-kit-paths details#mk-compare-kits>summary{font-weight:700!important}
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #mk-compare-kits>summary,html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #mk-compare-bundles>summary{font-weight:700!important}
 :root{--mk-css:1}
