@@ -176,7 +176,7 @@ html body.template-category .category-body .container>.row>.col:not(.d-none):not
 }
 /* Redes del home en celular: dos líneas (5 + 4 iconos) */
 @media(max-width:767px){
-html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #mk-social-home .mk-social-band>.mk-social-list{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:flex-start;gap:6px 14px!important;max-width:264px!important;margin:0 auto!important;overflow:visible!important}
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #mk-social-home .mk-social-band>.mk-social-list{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:flex-start;gap:6px 14px!important;max-width:262px!important;box-sizing:content-box!important;padding:0!important;margin:0 auto!important;overflow:visible!important}
 }
 /* Pop-up del Club más chico */
 html body:not(#a):not(#b) #mk-pop .mk-pop-card{max-width:400px!important}
