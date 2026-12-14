@@ -210,7 +210,6 @@ html body.template-home section.section-featured-home[data-store="home-products-
 html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:556px;animation:mk-ph4 0s 9s forwards}
 @media(max-width:767px){html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:820px}}
 @media(min-width:768px){html body.template-home #mk-home-reviews{min-height:354px}}
-@media(max-width:767px){html body.template-home #mk-home-reviews{min-height:588px}}
 /* Categoría en pantalla grande: reservar el espacio del quiz y del filtro (117 px) hasta que aparezcan */
 @media(min-width:768px){
 html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section)){position:relative}
@@ -238,4 +237,8 @@ html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page sect
 /* Blog: reservar el alto del listado para que el pie no se mueva al armarse */
 html:has(link[rel=canonical][href$="/blog/"]) body.template-blog section.blog-page{min-height:1300px}
 @media(max-width:767px){html:has(link[rel=canonical][href$="/blog/"]) body.template-blog section.blog-page{min-height:2500px}}
+/* Kits: "Comparar combos" y "Comparar kits" con la misma negrita; botones con fondo propio */
+html body #mk-kit-paths details>summary{font-weight:700!important}
+html body #mk-kit-paths .mk-audit-links a{background:#fc0!important;color:#003d81!important;border-color:#fc0!important}
+html body #mk-kit-paths .mk-audit-links a:hover,html body #mk-kit-paths .mk-audit-links a:focus-visible{background:#ffd633!important}
 :root{--mk-css:1}
