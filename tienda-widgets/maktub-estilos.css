@@ -206,4 +206,8 @@ html body.template-home section.section-featured-home[data-store="home-products-
 html body.template-home .section-brands-home{min-height:336px}
 html body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:910px}
 }
+@keyframes mk-ph4{to{margin-bottom:0}}
+html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:556px;animation:mk-ph4 0s 9s forwards}
+@media(max-width:767px){html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:820px}}
+@media(min-width:768px){html body.template-home #mk-home-reviews{min-height:354px}}
 :root{--mk-css:1}
