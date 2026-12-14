@@ -197,4 +197,13 @@ html body:not(#a):not(#b) #mk-pop .mk-pop-legal{margin-top:8px!important;font-si
 @media(max-width:767px){html body:not(#a):not(#b) #mk-pop .mk-pop-card{max-width:none!important}html body:not(#a):not(#b) #mk-pop .mk-pop-top{padding:16px 16px 12px!important}html body:not(#a):not(#b) #mk-pop .mk-pop-body{padding:12px 16px 16px!important}}
 /* Botón amarillo del pop-up: texto en negrita */
 html body:not(#a):not(#b) #mk-pop .mk-pop-cta{font-weight:700!important}
+
+/* Home: reservar el alto de "Comprá por categoría" y de "Elegí tu próximo ritual" antes de que carguen */
+@keyframes mk-ph3{to{min-height:0;visibility:visible}}
+html body.template-home .section-brands-home{min-height:346px}
+html body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:960px;visibility:hidden;animation:mk-ph3 0s 9s forwards}
+@media(max-width:767px){
+html body.template-home .section-brands-home{min-height:336px}
+html body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:910px}
+}
 :root{--mk-css:1}
