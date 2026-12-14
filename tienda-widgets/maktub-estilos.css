@@ -216,11 +216,11 @@ html body.template-home section.section-featured-home[data-store="home-products-
 html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:556px;animation:mk-ph4 0s 9s forwards}
 @media(max-width:767px){html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:820px}}
 @media(min-width:768px){html body.template-home #mk-home-reviews{min-height:354px}}
-/* Categoría en pantalla grande: reservar el espacio del quiz y del filtro (117 px) hasta que aparezcan */
+/* Categoría en pantalla grande: reservar arriba de los productos solo lo que muestra cada categoría (Té: filtro por base; Mate y Tragos: cuestionario) */
 @media(min-width:768px){
-html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section)){position:relative}
-html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:117px;animation:mk-ph 0s 9s forwards}
-html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section)) :is(.mk-w-quiz-section,.mk-w-filters){position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;animation:mk-ph2 0s 9s forwards}
+html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet))::before{content:"";display:block;height:25px;animation:mk-ph 0s 9s forwards}
+html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph 0s 9s forwards}
+html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph 0s 9s forwards}
 }
 
 /* Páginas de contenido: reservar el alto final y esconder el texto original hasta que el script arme el diseño */
@@ -270,8 +270,9 @@ html body .mk-content-body img.user-page-logos:not(:is(details.mk-faq-item *)){d
 /* Preparación y Club (celular): el encabezado es "sticky" y ocupa su propio lugar, así que no hace falta relleno arriba; antes se aplicaba 163 px y un script lo quitaba tarde (salto) */
 @media(max-width:767px){html body.mk-prep-page:not(#mk):not(#mk28):not(#mk28b):not(#mk28c):not(#mk28d),html body.mk-club-page:not(#mk):not(#mk28):not(#mk28b):not(#mk28c):not(#mk28d){padding-top:0!important}}
 /* QA-01: catálogo /productos/: reservar la cabecera "Nuestro catálogo" (imagen + bajada) que arma el script, para que filtros y grilla no bajen */
-html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev::before{content:"";display:block;height:calc((100vw - 30px)*.563 + 130px);animation:mk-ph 0s 9s forwards}
-@media(min-width:768px){html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev::before{height:532px}}
+html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev{padding-top:calc((100vw - 30px)*.563 + 130px);animation:mk-pp 0s 9s forwards}
+@keyframes mk-pp{to{padding-top:0}}
+@media(min-width:768px){html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev{padding-top:532px}}
 /* QA-06: Rituales: reservar el recuadro de rituales arriba de la grilla hasta que aparezca */
 html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{content:"";display:block;height:443px;animation:mk-ph 0s 9s forwards}
 @media(min-width:768px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:238px}}
