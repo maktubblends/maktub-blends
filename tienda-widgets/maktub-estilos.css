@@ -174,4 +174,25 @@ html body.template-category .category-body .container>.row>.col:not(.d-none):not
 @keyframes mk-ph2{to{position:static;visibility:visible;pointer-events:auto}}
 html body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section)) :is(.mk-w-quiz-section,.mk-w-filters){position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;animation:mk-ph2 0s 9s forwards}
 }
+/* Redes del home en celular: dos líneas (5 + 4 iconos) */
+@media(max-width:767px){
+html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f) #mk-social-home .mk-social-band>.mk-social-list{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-content:flex-start;gap:6px 14px!important;max-width:264px!important;margin:0 auto!important;overflow:visible!important}
+}
+/* Pop-up del Club más chico */
+html body:not(#a):not(#b) #mk-pop .mk-pop-card{max-width:400px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-top{padding:18px 20px 14px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-eye{margin-bottom:8px!important;padding:4px 10px!important}
+html body:not(#a):not(#b) #mk-pop h2{font-size:20px!important;line-height:1.2!important;margin:0 0 6px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-sub{font-size:13px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-body{padding:12px 18px 16px!important}
+html body:not(#a):not(#b) #mk-pop ul{margin:0 0 10px!important}
+html body:not(#a):not(#b) #mk-pop li{padding:5px 0!important;font-size:12.5px!important}
+html body:not(#a):not(#b) #mk-pop .mk-ic{width:26px!important;height:26px!important;font-size:13px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-code{margin:0 0 12px!important;padding:8px 10px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-code small{font-size:10.5px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-code strong{font-size:16px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-cta{padding:12px 14px!important;font-size:16px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-no{margin-top:8px!important;font-size:13px!important}
+html body:not(#a):not(#b) #mk-pop .mk-pop-legal{margin-top:8px!important;font-size:10.5px!important}
+@media(max-width:767px){html body:not(#a):not(#b) #mk-pop .mk-pop-card{max-width:none!important}html body:not(#a):not(#b) #mk-pop .mk-pop-top{padding:16px 16px 12px!important}html body:not(#a):not(#b) #mk-pop .mk-pop-body{padding:12px 16px 16px!important}}
 :root{--mk-css:1}
