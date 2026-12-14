@@ -253,4 +253,6 @@ html body .mk-faq-search>input{display:none!important}
 html body #mk-medios-pie{display:none!important}
 /* Logos de medios de pago: no mostrarlos hasta que queden dentro de su pregunta */
 html body .mk-content-body img.user-page-logos:not(:is(details.mk-faq-item *)){display:none!important}
+/* Kits: el cuadro de caminos nace con su alto final en celular (antes crecía al sumar "Comparar combos") */
+@media(max-width:767px){html body #mk-kit-paths{min-height:300px}}
 :root{--mk-css:1}
