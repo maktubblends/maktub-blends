@@ -166,11 +166,4 @@ html body #mk-compare-kits>.mk-table-wrap{display:block!important;overflow-x:aut
 html body:not(#a):not(#b) footer .mk-mcols>.mk-mcol:nth-child(-n+2){display:block!important}
 html body:not(#a):not(#b) footer .element-footer>.col>.footer-menu{display:none!important}
 }
-/* Banner de categoría en celular: más alto (recorte centrado de la foto), igual de reservado antes de cargar */
-@media(max-width:767px){
-html body.template-category:not(#a) [data-store=page-title] .category-banner{aspect-ratio:2.4!important;overflow:hidden;border-radius:12px}
-html body.template-category:not(#a) [data-store=page-title] .category-banner img{width:100%!important;height:100%!important;object-fit:cover;object-position:center}
-html:not(#a) body.template-category:has([data-store=category-banner]) [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:2.4!important}
-html:not(#a) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:2.4!important}
-}
 :root{--mk-css:1}
