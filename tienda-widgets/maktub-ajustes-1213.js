@@ -9,7 +9,7 @@ var st=d.createElement("style");st.id="mk-ajustes-1213";st.textContent=css;(d.he
 var PAY=/mercado ?pago|cabal|rapi ?pago|pago ?f[aá]cil|visa|mastercard|american|naranja|ual[aá]|cuenta ?dni|pronto ?pago|maestro|bbva|bna/i;
 function isPayImg(i){return PAY.test((i.getAttribute("alt")||"")+" "+(i.getAttribute("src")||"")+" "+(i.getAttribute("title")||""))}
 
-function moveLogos(){
+function moveLogos(){return true;
   if(!/^\/preguntasfrecuentes\/?$/.test(location.pathname))return true;
   if(d.getElementById("mk-medios-pie"))return true;
   var imgs=[].filter.call(d.querySelectorAll(".mk-content-body img, .mk-content-body picture"),function(i){return i.tagName==="IMG"&&isPayImg(i)});

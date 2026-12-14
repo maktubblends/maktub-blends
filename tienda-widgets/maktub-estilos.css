@@ -249,4 +249,6 @@ html body:is(.template-home,.template-category,.template-search) .js-item-produc
 @media(min-width:768px){html body:is(.template-category,.template-search) section.js-category-controls{position:sticky!important;top:179px!important;z-index:100;background:#fff}}
 /* FAQ: sin barra de búsqueda ni filtros */
 html body .mk-faq-search{display:none!important}
+/* Sin bloque de medios de pago en el pie (quedan solo dentro de la pregunta) */
+html body #mk-medios-pie{display:none!important}
 :root{--mk-css:1}
