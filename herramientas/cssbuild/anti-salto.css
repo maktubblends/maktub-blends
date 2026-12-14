@@ -122,3 +122,5 @@ html body:is(.template-home,.template-category,.template-search) .js-item-produc
 html body .mk-faq-search{display:none!important}
 /* Sin bloque de medios de pago en el pie (quedan solo dentro de la pregunta) */
 html body #mk-medios-pie{display:none!important}
+/* Logos de medios de pago: no mostrarlos hasta que queden dentro de su pregunta */
+html body .mk-content-body img.user-page-logos:not(:is(details.mk-faq-item *)){display:none!important}
