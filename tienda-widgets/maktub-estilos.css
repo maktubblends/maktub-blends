@@ -228,8 +228,8 @@ html:has(link[rel=canonical][href$="/preparacion/"]) body.template-page section.
 
 html:has(link[rel=canonical][href$="/nosotros/"]) body.template-page section.user-content:not(.mk-editorial){height:2800px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
 @media(max-width:767px){html:has(link[rel=canonical][href$="/nosotros/"]) body.template-page section.user-content:not(.mk-editorial){height:3200px}}
-html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:1740px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:1930px}}
+html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:2050px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
+@media(max-width:767px){html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:2300px}}
 html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page section.user-content:not(.mk-editorial){height:2200px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
 @media(max-width:767px){html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page section.user-content:not(.mk-editorial){height:3100px}}
 html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page section.user-content:not(.mk-editorial){height:2850px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
@@ -247,8 +247,8 @@ html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #mk-compare-ki
 html body:is(.template-home,.template-category,.template-search) .js-item-product[style*="display: none"],html body:is(.template-home,.template-category,.template-search) .js-item-product[style*="display:none"]{display:none!important}
 /* Barra de orden/filtros fija también en pantalla grande */
 @media(min-width:768px){html body:is(.template-category,.template-search) section.js-category-controls{position:sticky!important;top:179px!important;z-index:100;background:#fff}}
-/* FAQ: sin barra de búsqueda ni filtros */
-html body .mk-faq-search{display:none!important}
+/* FAQ: sin campo de búsqueda; se mantienen el encabezado y los botones por tema */
+html body .mk-faq-search>input{display:none!important}
 /* Sin bloque de medios de pago en el pie (quedan solo dentro de la pregunta) */
 html body #mk-medios-pie{display:none!important}
 /* Logos de medios de pago: no mostrarlos hasta que queden dentro de su pregunta */
