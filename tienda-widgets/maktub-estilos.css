@@ -226,4 +226,13 @@ html:has(link[rel=canonical][href$="/experiencia-maktub/"]) body.template-page s
 @media(max-width:767px){html:has(link[rel=canonical][href$="/experiencia-maktub/"]) body.template-page section.user-content:not(.mk-editorial){height:2450px}}
 html:has(link[rel=canonical][href$="/preparacion/"]) body.template-page section.user-content:not(.mk-editorial){height:6800px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
 @media(max-width:767px){html:has(link[rel=canonical][href$="/preparacion/"]) body.template-page section.user-content:not(.mk-editorial){height:9100px}}
+
+html:has(link[rel=canonical][href$="/nosotros/"]) body.template-page section.user-content:not(.mk-editorial){height:2800px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
+@media(max-width:767px){html:has(link[rel=canonical][href$="/nosotros/"]) body.template-page section.user-content:not(.mk-editorial){height:3200px}}
+html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:1950px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
+@media(max-width:767px){html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:2200px}}
+html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page section.user-content:not(.mk-editorial){height:2200px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
+@media(max-width:767px){html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page section.user-content:not(.mk-editorial){height:3100px}}
+html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page section.user-content:not(.mk-editorial){height:2850px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
+@media(max-width:767px){html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page section.user-content:not(.mk-editorial){height:4600px}}
 :root{--mk-css:1}
