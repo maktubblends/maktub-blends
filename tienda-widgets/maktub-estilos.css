@@ -245,4 +245,6 @@ html body:not(#a) #mk-kit-paths details#mk-compare-bundles>summary,html body:not
 html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #mk-compare-kits>summary,html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #mk-compare-bundles>summary{font-weight:700!important}
 /* Filtros de categoría: los productos que no coinciden se ocultan (antes la regla display:flex!important los dejaba visibles) */
 html body:is(.template-home,.template-category,.template-search) .js-item-product[style*="display: none"],html body:is(.template-home,.template-category,.template-search) .js-item-product[style*="display:none"]{display:none!important}
+/* Barra de orden/filtros fija también en pantalla grande */
+@media(min-width:768px){html body:is(.template-category,.template-search) section.js-category-controls{position:sticky!important;z-index:100;background:#fff}}
 :root{--mk-css:1}
