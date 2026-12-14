@@ -1,6 +1,6 @@
 const fs=require('fs');const postcss=require('postcss');const sp=require('postcss-selector-parser');
 const R='/home/claude/maktub-blends/tienda-widgets/';
-const corpus=[fs.readFileSync('pagetoks.txt','utf8'),fs.readFileSync(R+'maktub-tema.min.js','utf8'),fs.readFileSync(R+'maktub-diferido.min.js','utf8'),fs.readFileSync(R+'maktub-ajustes-1213.js','utf8'),fs.readFileSync(R+'maktub-ajustes-1112.js','utf8'),fs.readFileSync(R+'campos/sello.html','utf8')].join('\n');
+const corpus=[fs.readFileSync('pagetoks.txt','utf8'),fs.readFileSync(R+'maktub-tema.min.js','utf8'),fs.readFileSync(R+'maktub-diferido.min.js','utf8'),fs.readFileSync('corpus/maktub-ajustes-1213.js','utf8'),fs.readFileSync('corpus/maktub-ajustes-1112.js','utf8'),fs.readFileSync('corpus/sello.html','utf8')].join('\n');
 const present=new Set(corpus.match(/mk-[\w-]+/g)||[]);
 // prefijos dinamicos: "mk-xxx-"+ o `mk-xxx-${
 const dyn=[...corpus.matchAll(/["'`](mk-[\w-]*-)["'`]\s*\+|`(mk-[\w-]*-)\$\{/g)].map(m=>m[1]||m[2]);
