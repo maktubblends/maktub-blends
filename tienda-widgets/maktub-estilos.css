@@ -255,4 +255,6 @@ html body #mk-medios-pie{display:none!important}
 html body .mk-content-body img.user-page-logos:not(:is(details.mk-faq-item *)){display:none!important}
 /* Kits: el cuadro de caminos nace con su alto final en celular (antes crecía al sumar "Comparar combos") */
 @media(max-width:767px){html body #mk-kit-paths{min-height:300px}}
+/* Kits (celular): reservar el lugar del cuadro "¿Para vos, para regalar o para emprender?" que se inserta con JS (se quita al aparecer) */
+@media(max-width:767px){html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category:not(:has(#mk-kit-paths)) .col:has(>h1)::after{content:"";display:block;height:320px}}
 :root{--mk-css:1}
