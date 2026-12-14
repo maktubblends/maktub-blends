@@ -112,3 +112,4 @@ html:has(link[rel=canonical][href$="/blog/"]) body.template-blog section.blog-pa
 html body #mk-kit-paths details>summary{font-weight:700!important}
 html body #mk-kit-paths .mk-audit-links a{background:#fc0!important;color:#003d81!important;border-color:#fc0!important}
 html body #mk-kit-paths .mk-audit-links a:hover,html body #mk-kit-paths .mk-audit-links a:focus-visible{background:#ffd633!important}
+html body:not(#a) #mk-kit-paths details#mk-compare-bundles>summary,html body:not(#a) #mk-kit-paths details#mk-compare-kits>summary{font-weight:700!important}
