@@ -32,3 +32,8 @@ html body:not(#a):not(#b) .template-product .section-single-product .breadcrumbs
 html body:not(#mk):not(#mk23):not(#mk24) .js-item-product .mk-product-tag:nth-child(n+2){display:inline-flex!important}
 html body #mk-compare-kits>.mk-table-wrap{display:block!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
+/* Pie de página en celular = PC: los cuatro grupos (Comprar, Descubrí, Ayuda, Contacto) en vez del menú unificado */
+@media(max-width:767px){
+html body:not(#a):not(#b) footer .mk-mcols>.mk-mcol:nth-child(-n+2){display:block!important}
+html body:not(#a):not(#b) footer .element-footer>.col>.footer-menu{display:none!important}
+}
