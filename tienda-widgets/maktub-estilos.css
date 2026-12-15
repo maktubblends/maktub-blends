@@ -135,18 +135,18 @@ html body:is(.template-category,.template-search) .js-product-table .js-item-pro
 @media(min-width:768px){html body:is(.template-category,.template-search) .js-product-table .js-item-product .item-description{min-height:220px}}
 /* Banner de categoría: lugar reservado hasta que el script lo mueve al título */
 html body.template-category:has([data-store=category-banner]) [data-store=category-banner]:not([data-store=page-title]>*){display:none!important}
-html body.template-category:has([data-store=category-banner]) [data-store=page-title]:not(:has(>.category-banner))::before{content:"";display:block;width:100%;aspect-ratio:4.706;margin:0 auto 20px;border-radius:12px}
-html:has(link[rel=canonical][href$="/mate/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:3.967}
-html:has(link[rel=canonical][href$="/tragos/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.8}
-html:has(link[rel=canonical][href$="/accesorios/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.286}
-html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.248}
-html:has(link[rel=canonical][href$="/endulzantes/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.528}
+html:not(.mk-fin) body.template-category:has([data-store=category-banner]) [data-store=page-title]:not(:has(>.category-banner))::before{content:"";display:block;width:100%;aspect-ratio:4.706;margin:0 auto 20px;border-radius:12px}
+html:not(.mk-fin):has(link[rel=canonical][href$="/mate/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:3.967}
+html:not(.mk-fin):has(link[rel=canonical][href$="/tragos/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.8}
+html:not(.mk-fin):has(link[rel=canonical][href$="/accesorios/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.286}
+html:not(.mk-fin):has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.248}
+html:not(.mk-fin):has(link[rel=canonical][href$="/endulzantes/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:4.528}
 html body.template-category [data-store=category-banner]+.container .category-banner-header{margin-top:-60px!important}
 /* Cuestionario de categoría: nace plegado (como queda al final) para que el listado no baje y suba */
-html body.template-category .mk-w-quiz-cat:not([data-mk-fold]){height:72px;overflow:hidden;padding:4px 0 18px!important;animation:mk-qrel 0s 4s forwards}
-html body.template-category .mk-w-quiz-cat:not([data-mk-fold])>*{visibility:hidden;animation:mk-qrel2 0s 4s forwards}
+html:not(.mk-fin) body.template-category .mk-w-quiz-cat:not([data-mk-fold]){height:72px;overflow:hidden;padding:4px 0 18px!important}
+html:not(.mk-fin) body.template-category .mk-w-quiz-cat:not([data-mk-fold])>*{visibility:hidden}
 @keyframes mk-qrel{to{height:auto;overflow:visible}}@keyframes mk-qrel2{to{visibility:visible}}
-@media(min-width:768px){html body.template-category .mk-w-quiz-cat:not([data-mk-fold]){height:92px}}
+@media(min-width:768px){html:not(.mk-fin) body.template-category .mk-w-quiz-cat:not([data-mk-fold]){height:92px}}
 /* Ficha de producto en celular: la imagen de la galería quedaba con alto 0 (regla heredada le quitaba el alto) */
 @media(max-width:767px){html body:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g) #single-product .js-swiper-product .swiper-slide>.js-product-slide-link{height:262px!important;max-height:262px!important;padding-bottom:0!important;overflow:hidden}}
 /* Panel del Club en celular: más compacto (sin la lista de beneficios) */
@@ -166,9 +166,9 @@ html body:not(#a):not(#b) footer .element-footer>.col>.footer-menu{display:none!
 }
 /* Categoría en celular: reservar arriba de los productos solo lo que esa categoría muestra (Té: cuestionario + filtro por base; Mate y Tragos: solo cuestionario; el resto nada), para que la grilla no salte */
 @media(max-width:767px){
-html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:130px;animation:mk-ph 0s 9s forwards}
-html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:72px;animation:mk-ph 0s 9s forwards}
-html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:78px;animation:mk-ph 0s 9s forwards}
+html:not(.mk-fin):has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:130px}
+html:not(.mk-fin):has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:72px}
+html:not(.mk-fin):has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:78px}
 @keyframes mk-ph{to{height:0}}
 @keyframes mk-ph2{to{position:static;visibility:visible;pointer-events:auto}}
 }
@@ -199,20 +199,20 @@ html body:not(#a):not(#b) #mk-pop .mk-pop-cta{font-weight:700!important}
 /* Home: reservar el alto de "Comprá por categoría" y de "Elegí tu próximo ritual" antes de que carguen */
 @keyframes mk-ph3{to{min-height:0;visibility:visible}}
 html body.template-home .section-brands-home{min-height:346px}
-html body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:960px;visibility:hidden;animation:mk-ph3 0s 9s forwards}
+html:not(.mk-fin) body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:960px;visibility:hidden}
 @media(max-width:767px){
 html body.template-home .section-brands-home{min-height:336px}
-html body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:910px}
+html:not(.mk-fin) body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:910px}
 }
 @keyframes mk-ph4{to{margin-bottom:0}}
-html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:556px;animation:mk-ph4 0s 9s forwards}
-@media(max-width:767px){html body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:820px}}
+html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:556px}
+@media(max-width:767px){html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:820px}}
 @media(min-width:768px){html body.template-home #mk-home-reviews{min-height:354px}}
 /* Categoría en pantalla grande: reservar arriba de los productos solo lo que muestra cada categoría (Té: filtro por base; Mate y Tragos: cuestionario) */
 @media(min-width:768px){
-html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:117px;animation:mk-ph 0s 9s forwards}
-html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph 0s 9s forwards}
-html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph 0s 9s forwards}
+html:not(.mk-fin):has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:117px}
+html:not(.mk-fin):has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px}
+html:not(.mk-fin):has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px}
 }
 
 /* Páginas de contenido: ya no se ocultan; el pie ordena el contenido antes del primer pintado (mk-pagina-temprana) */
@@ -239,22 +239,22 @@ html body .mk-content-body img.user-page-logos:not(:is(details.mk-faq-item *)){d
 @media(max-width:767px){html body #mk-kit-paths{min-height:300px}}
 /* Kits (celular): reservar el lugar del cuadro "¿Para vos, para regalar o para emprender?" que se inserta con JS (se quita al aparecer) */
 /* Kits: reservar el lugar del bloque "¿Para vos, para regalar o para emprender?" arriba de la grilla, donde termina ubicado */
-@media(max-width:767px){html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category:not(:has(#mk-kit-paths)) [data-store^=category-grid]::before{content:"";display:block;height:323px;animation:mk-ph 0s 9s forwards}}
-@media(min-width:768px){html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category:not(:has(#mk-kit-paths)) [data-store^=category-grid]::before{content:"";display:block;height:267px;animation:mk-ph 0s 9s forwards}}
+@media(max-width:767px){html:not(.mk-fin):has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category:not(:has(#mk-kit-paths)) [data-store^=category-grid]::before{content:"";display:block;height:323px}}
+@media(min-width:768px){html:not(.mk-fin):has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category:not(:has(#mk-kit-paths)) [data-store^=category-grid]::before{content:"";display:block;height:267px}}
 /* Encabezado móvil compacto desde el primer pintado (antes lo aplicaba un script tarde y movía toda la página 16 px) */
 @media(max-width:767px){html body:not(#mk):not(#mk17) header.js-head-main{top:-34px!important}html body:not(#mk):not(#mk17) header.js-head-main .logo-img-container{height:46px!important;min-height:46px!important}html body:not(#mk):not(#mk17) header.js-head-main .logo-img-container .logo-img{height:38px!important;max-height:38px!important}html body:not(#mk):not(#mk17) header.js-head-main .utilities-container .utilities-item{padding-top:3px!important;padding-bottom:3px!important}}
 /* Preparación y Club (celular): el encabezado es "sticky" y ocupa su propio lugar, así que no hace falta relleno arriba; antes se aplicaba 163 px y un script lo quitaba tarde (salto) */
 @media(max-width:767px){html body.mk-prep-page:not(#mk):not(#mk28):not(#mk28b):not(#mk28c):not(#mk28d),html body.mk-club-page:not(#mk):not(#mk28):not(#mk28b):not(#mk28c):not(#mk28d){padding-top:0!important}}
 /* QA-01: catálogo /productos/: reservar la cabecera "Nuestro catálogo" (imagen + bajada) que arma el script, para que filtros y grilla no bajen */
-html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev{padding-top:calc((100vw - 30px)*.563 + 130px);animation:mk-pp 0s 9s forwards}
+html:not(.mk-fin):has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev{padding-top:calc((100vw - 30px)*.563 + 130px)}
 @keyframes mk-pp{to{padding-top:0}}
-@media(min-width:768px){html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev{padding-top:532px}}
+@media(min-width:768px){html:not(.mk-fin):has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev{padding-top:532px}}
 /* QA-06: Rituales: reservar el recuadro de rituales arriba de la grilla hasta que aparezca */
-html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{content:"";display:block;height:443px;animation:mk-ph 0s 9s forwards}
+html:not(.mk-fin):has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{content:"";display:block;height:443px}
 /* alto real del recuadro + 20 px de margen: 768-991 → 282, 992-1199 → 240, 1200+ → 218 */
-@media(min-width:768px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:302px}}
-@media(min-width:992px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:260px}}
-@media(min-width:1200px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:238px}}
+@media(min-width:768px){html:not(.mk-fin):has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:302px}}
+@media(min-width:992px){html:not(.mk-fin):has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:260px}}
+@media(min-width:1200px){html:not(.mk-fin):has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:238px}}
 @keyframes mk-ph{to{height:0}}
 /* QA-07: en escritorio solo el carrusel de escritorio desde el primer pintado (evita dos flechas por lado al iniciar) */
 @media(min-width:768px){html body [data-store=home-slider] .js-home-mobile-slider-visibility{display:none!important}}
@@ -281,6 +281,10 @@ html body.mk-oe-page-about:not(#mk):not(#mk-typo):not(#mk-number-fix) .mk-nums .
 @media(max-width:480px){html body.mk-oe-page-about:not(#mk):not(#mk-typo):not(#mk-button-pair) .user-content p.mk-oe-pair{grid-template-columns:1fr;width:100%}}
 /* Páginas informativas: la foto de portada ocupa su lugar (16:9) antes de cargar */
 html body.template-page .mk-page-hero-first img{aspect-ratio:16/9!important;height:auto!important}
+/* Tablet/escritorio: Ayuda, Mi cuenta y Mi carrito siempre en una sola fila (antes el carrito podía bajar a una segunda fila al cargar y después subir) */
+@media(min-width:768px){html body header.js-head-main .utilities-container{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end;align-items:flex-start;gap:4px}html body header.js-head-main .utilities-container>.utilities-item{flex:0 0 auto}}
+/* Subcategorías de Rituales: su banner es 3:1 (no 4,7:1 como el resto), reservar ese alto */
+html:not(.mk-fin):has(link[rel=canonical][href*="/rituales/"]:not([href$=".com.ar/rituales/"])) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:3}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
