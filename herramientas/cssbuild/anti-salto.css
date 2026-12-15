@@ -96,23 +96,7 @@ html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-b
 html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph 0s 9s forwards}
 }
 
-/* Páginas de contenido: reservar el alto final y esconder el texto original hasta que el script arme el diseño */
-@keyframes mk-ph5{to{height:auto;overflow:visible;visibility:visible}}
-html:has(link[rel=canonical][href$="/club-maktub/"]) body.template-page section.user-content:not(.mk-editorial){height:2350px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/club-maktub/"]) body.template-page section.user-content:not(.mk-editorial){height:3300px}}
-html:has(link[rel=canonical][href$="/experiencia-maktub/"]) body.template-page section.user-content:not(.mk-editorial){height:2050px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/experiencia-maktub/"]) body.template-page section.user-content:not(.mk-editorial){height:2450px}}
-html:has(link[rel=canonical][href$="/preparacion/"]) body.template-page section.user-content:not(.mk-editorial){height:6800px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/preparacion/"]) body.template-page section.user-content:not(.mk-editorial){height:9100px}}
-
-html:has(link[rel=canonical][href$="/nosotros/"]) body.template-page section.user-content:not(.mk-editorial){height:2800px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/nosotros/"]) body.template-page section.user-content:not(.mk-editorial){height:3200px}}
-html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:2050px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/preguntasfrecuentes/"]) body.template-page section.user-content:not(.mk-editorial){height:2300px}}
-html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page section.user-content:not(.mk-editorial){height:2200px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/politica-devolucion/"]) body.template-page section.user-content:not(.mk-editorial){height:3100px}}
-html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page section.user-content:not(.mk-editorial){height:2850px;overflow:hidden;visibility:hidden;animation:mk-ph5 0s 9s forwards}
-@media(max-width:767px){html:has(link[rel=canonical][href$="/venta-mayorista/"]) body.template-page section.user-content:not(.mk-editorial){height:4600px}}
+/* Páginas de contenido: ya no se ocultan; el pie ordena el contenido antes del primer pintado (mk-pagina-temprana) */
 /* Blog: reservar el alto del listado para que el pie no se mueva al armarse */
 html:has(link[rel=canonical][href$="/blog/"]) body.template-blog section.blog-page{min-height:1300px}
 @media(max-width:767px){html:has(link[rel=canonical][href$="/blog/"]) body.template-blog section.blog-page{min-height:2500px}}
