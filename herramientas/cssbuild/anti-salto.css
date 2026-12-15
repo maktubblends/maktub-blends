@@ -158,5 +158,5 @@ html body #mk-ritual-paths:not(.mk-rit){min-height:423px;visibility:hidden}
 @keyframes mk-ph2{to{position:static;visibility:visible;pointer-events:auto}}
 
 /* ficha: lugar fijo para el contador de fotos (1 / 7) y para las estrellas de reseñas */
-@media(max-width:767px){html body.template-product .product-image-container:has(.js-product-slide + .js-product-slide) .js-swiper-product-pagination{min-height:21px}}
+@media(max-width:767px){html body.template-product .product-image-container:has(.js-product-slide + .js-product-slide) .js-swiper-product-pagination{min-height:21px;position:relative}}
 html body.template-product .section-single-product [data-nubesdk-slot=before_product_detail_price]{min-height:20px}
