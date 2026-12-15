@@ -308,6 +308,24 @@ html:is(:has(link[rel=canonical][href$="/politica-devolucion/"]),:has(link[rel=c
 /*Comparadores de kits y combos: indicación de desplazamiento horizontal (la muestra el script solo si la tabla se desliza). Tipografía y colores de la tienda, sin animación.*/
 html body :is(#mk-compare-kits,#mk-compare-bundles)>.mk-scroll-hint{display:none;margin:10px 0 6px;text-align:center;font-family:inherit;font-size:13px;line-height:1.3;font-weight:600;color:#355675}
 html body :is(#mk-compare-kits,#mk-compare-bundles)>.mk-scroll-hint.mk-on{display:block}
+/*Portadas de categoría: la imagen del banner no trae ancho ni alto, así que mide 0 hasta que llega y la grilla sube y vuelve a bajar (auditoría V6-01, Rituales hasta 421 px). Cada imagen reserva la proporción real de su portada desde que se inserta; "auto" hace que, al cargar, mande la proporción de la propia imagen.*/
+html body.template-category [data-store=category-banner] img{aspect-ratio:auto 4.706}
+html:has(link[rel=canonical][href$="/mate/"]) body.template-category [data-store=category-banner] img{aspect-ratio:auto 3.967}
+html:has(link[rel=canonical][href$="/tragos/"]) body.template-category [data-store=category-banner] img{aspect-ratio:auto 4.8}
+html:has(link[rel=canonical][href$="/accesorios/"]) body.template-category [data-store=category-banner] img{aspect-ratio:auto 4.286}
+html:has(link[rel=canonical][href$="/kit-emprendedor/"]) body.template-category [data-store=category-banner] img{aspect-ratio:auto 4.248}
+html:has(link[rel=canonical][href$="/endulzantes/"]) body.template-category [data-store=category-banner] img{aspect-ratio:auto 4.528}
+html:has(link[rel=canonical][href$=".com.ar/rituales/"]) body.template-category [data-store=category-banner] img{aspect-ratio:auto 3.81}
+html:has(link[rel=canonical][href*="/rituales/"]:not([href$=".com.ar/rituales/"])) body.template-category [data-store=category-banner] img{aspect-ratio:auto 3}
+/*Rituales (portada principal): su reserva previa usaba la proporción general 4,706; la imagen real es 3,81*/
+html:not(.mk-fin):has(link[rel=canonical][href$=".com.ar/rituales/"]) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:3.81}
+/*Búsqueda en celular (V6-02): mismo criterio que en tablet y escritorio. Alto mínimo del encabezado igual al menor alto que tiene con la ayuda, medido con y sin resultados entre 360 y 767 px (así nunca deja hueco)*/
+@media(max-width:374px){html body.template-search section.page-header{min-height:365px}}
+@media(min-width:375px) and (max-width:539px){html body.template-search section.page-header{min-height:332px}}
+@media(min-width:540px) and (max-width:767px){html body.template-search section.page-header{min-height:278px}}
+/*Experiencia Maktub en celular (V6-03): el recuadro "Tu ritual también tiene una banda sonora" se agrega debajo de la imagen principal. Mientras no está, la imagen deja debajo el mismo espacio que después ocupan el recuadro y sus márgenes (medido: 308 px hasta 429 px de ancho, 258 px de 430 a 767)*/
+@media(max-width:429px){html:has(link[rel=canonical][href$="/experiencia-maktub/"]) body.template-page section.user-content .col-md-10:not(:has(>.mk-audit-box))>p:first-child:has(>img){margin-bottom:308px!important}}
+@media(min-width:430px) and (max-width:767px){html:has(link[rel=canonical][href$="/experiencia-maktub/"]) body.template-page section.user-content .col-md-10:not(:has(>.mk-audit-box))>p:first-child:has(>img){margin-bottom:258px!important}}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
