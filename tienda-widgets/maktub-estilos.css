@@ -388,6 +388,8 @@ html:not(.mk-fin):has(link[rel=canonical][href$="/productos/infusor-descartable/
 @media(max-width:374px){html:not(.mk-fin):has(.breadcrumbs a:is([href="/te/"],[href="/mate/"],[href="/tragos/"],[href="/endulzantes/"])) body.template-product #single-product:not(:has(.mk-v18-btns)) form.js-product-form>.form-row.mb-2:has(.js-quantity){min-height:495px}}
 /* Botánicos: el hueco vacío debajo del precio deja el lugar del "Aprox. $X por gin tonic" (40 px) hasta que la ficha temprana lo pone. */
 html:not(.mk-fin):has(.breadcrumbs a[href="/tragos/"]):not(:has(link[rel=canonical][href$="/productos/combo-gin-tonic/"])) body.template-product #single-product .js-price-container+.js-nubesdk-slot:empty{display:block;height:40px}
+/* Variante agotada (el servidor ya trae el botón "Sin stock" deshabilitado y sin cantidad): la zona de compra final (botones, puntos) mide 68 px más que la fila del botón; se reserva hasta que la ficha temprana la arma. Medido en Infusor mariposa (Rosa) de 360 a 767 px. */
+@media(max-width:767px){html:not(.mk-fin) body.template-product #single-product:not(:has(.mk-v18-btns)) form.js-product-form>.form-row.mb-2:has(.js-addtocart.nostock):not(:has(.js-quantity)){min-height:129px}}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
