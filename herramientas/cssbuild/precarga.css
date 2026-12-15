@@ -1,0 +1,2 @@
+/*mk-precarga-email: Cloudflare agrega antes del pie un script que frena la lectura de la página (email-decode). Con caché fría, el navegador pinta mientras lo espera, antes de que corran los scripts del pie, y después el contenido se reacomoda. Pedirlo desde la cabecera lo deja en caché antes de que la página llegue a ese punto.*/
+html::after{content:"";position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;background:url(https://www.maktubblends.com.ar/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js) no-repeat}
