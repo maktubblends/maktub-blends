@@ -132,7 +132,7 @@ html:not(.mk-fin):has(link[rel=canonical][href$="/rituales/"]) body.template-cat
 @keyframes mk-ph2{to{position:static;visibility:visible;pointer-events:auto}}
 
 /* ficha: lugar fijo para el contador de fotos (1 / 7) y para las estrellas de reseñas */
-@media(max-width:767px){html body.template-product .product-image-container:has(.js-product-slide + .js-product-slide) .js-swiper-product-pagination{min-height:21px;position:relative}}
+@media(max-width:767px){html body.template-product .product-image-container:has(.js-product-slide + .js-product-slide) .js-swiper-product-pagination{min-height:21px;position:relative;bottom:20px}}
 html body.template-product .section-single-product [data-nubesdk-slot=before_product_detail_price]{min-height:20px}
 /* ficha: la leyenda "No acumulable" arranca oculta como la deja el tema; si el tema la muestra, aparece */
 html body.template-product .js-free-shipping-minimum-message .js-free-shipping-discount-not-combinable:not([style]){display:none}
