@@ -285,10 +285,10 @@ html body.template-page .mk-page-hero-first img{aspect-ratio:16/9!important;heig
 @media(min-width:768px){html body header.js-head-main .utilities-container{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end;align-items:flex-start;gap:4px}html body header.js-head-main .utilities-container>.utilities-item{flex:0 0 auto}}
 /* Subcategorías de Rituales: su banner es 3:1 (no 4,7:1 como el resto), reservar ese alto */
 html:not(.mk-fin):has(link[rel=canonical][href*="/rituales/"]:not([href$=".com.ar/rituales/"])) body.template-category [data-store=page-title]:not(:has(>.category-banner))::before{aspect-ratio:3}
-/* Inicio: carrusel de categorías; antes de iniciarse ocupa el alto que tendrá ya armado (en tablet los nombres pasan a dos líneas) */
-@media(min-width:650px) and (max-width:767px){html body .js-swiper-brands:not(.swiper-container-initialized):not(.swiper-initialized) .swiper-wrapper{min-height:210px}}
-@media(min-width:768px) and (max-width:991px){html body .js-swiper-brands:not(.swiper-container-initialized):not(.swiper-initialized) .swiper-wrapper{min-height:189px}}
-@media(min-width:992px) and (max-width:1279px){html body .js-swiper-brands:not(.swiper-container-initialized):not(.swiper-initialized) .swiper-wrapper{min-height:167px}}
+/* Inicio: carrusel de categorías con el alto que tiene ya armado, desde el inicio (en tablet los nombres pasan a dos líneas) */
+@media(min-width:680px) and (max-width:767px){html body .js-swiper-brands .swiper-wrapper{min-height:210px}}
+@media(min-width:768px) and (max-width:991px){html body .js-swiper-brands .swiper-wrapper{min-height:189px}}
+@media(min-width:992px) and (max-width:1279px){html body .js-swiper-brands .swiper-wrapper{min-height:167px}}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
