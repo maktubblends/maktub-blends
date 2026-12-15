@@ -336,7 +336,7 @@ html body.template-blog .page-header .col:has(>h1):not(:has(>.mk-blog-sub))::aft
 @media(min-width:375px) and (max-width:389px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:411px}}
 @media(min-width:390px) and (max-width:429px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:386px}}
 @media(min-width:430px) and (max-width:991px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:332px}}
-@media(min-width:992px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:278px}}
+@media(min-width:992px) and (max-width:1199px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:278px}}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
