@@ -278,13 +278,14 @@ html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:h
 @media(min-width:768px){html:has(link[rel=canonical][href$="/productos/"]) body.template-category:not(:has(.mk-cat-intro)) section.js-category-controls-prev{padding-top:532px}}
 /* QA-06: Rituales: reservar el recuadro de rituales arriba de la grilla hasta que aparezca */
 html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{content:"";display:block;height:443px;animation:mk-ph 0s 9s forwards}
-@media(min-width:768px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:238px}}
+/* alto real del recuadro + 20 px de margen: 768-991 → 282, 992-1199 → 240, 1200+ → 218 */
+@media(min-width:768px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:302px}}
+@media(min-width:992px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:260px}}
+@media(min-width:1200px){html:has(link[rel=canonical][href$="/rituales/"]) body.template-category:not(:has(#mk-ritual-paths)) [data-store^=category-grid]::before{height:238px}}
 @keyframes mk-ph{to{height:0}}
 /* QA-07: en escritorio solo el carrusel de escritorio desde el primer pintado (evita dos flechas por lado al iniciar) */
 @media(min-width:768px){html body [data-store=home-slider] .js-home-mobile-slider-visibility{display:none!important}}
-/* Rituales: el recuadro nace con su alto final mientras el script lo rearma (evita que crezca y empuje la grilla) */
-html body #mk-ritual-paths:not(.mk-rit){min-height:423px;visibility:hidden}
-@media(min-width:768px){html body #mk-ritual-paths:not(.mk-rit){min-height:218px}}
+/* Rituales: el recuadro se arma completo en el mismo momento en que se inserta (ya no se oculta ni se rearma) */
 @keyframes mk-ph2{to{position:static;visibility:visible;pointer-events:auto}}
 
 /* ficha: lugar fijo para el contador de fotos (1 / 7) y para las estrellas de reseñas */
