@@ -10,3 +10,4 @@ cat js-copias.css >> maktub-estilos.css
 printf '\n/*mk-sello-cabecera: copia del bloque mk-tema-sello del pie*/\n' >> maktub-estilos.css
 cat sello-head.css >> maktub-estilos.css
 node info-rows.js maktub-estilos.css
+node editorial.js maktub-estilos.css
