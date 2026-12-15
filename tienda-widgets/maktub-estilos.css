@@ -302,6 +302,9 @@ html:is(:has(link[rel=canonical][href$="/politica-devolucion/"]),:has(link[rel=c
 @media(min-width:768px){html body.template-product #product-description{display:block!important}}
 /*Cabecera en tablet y escritorio: el logo no tenía alto hasta que cargaba la imagen (el tema le pone height:auto) y al llegar la cabecera crecía 32 px y bajaba todo. Con el alto fijo (el max-height de cada estado lo sigue limitando) y la proporción de los atributos, ocupa su lugar desde el primer pintado.*/
 @media(min-width:768px){html body header.js-head-main .logo-img-container .logo-img{height:80px}}
+/*Búsqueda: la ayuda "También podés buscar por sabor" se agrega debajo del título. El encabezado de la página ya tiene desde el inicio el alto que ocupa con la ayuda (medido con y sin resultados), así los resultados no bajan cuando aparece. En celular no se registró salto.*/
+@media(min-width:768px){html body.template-search section.page-header{min-height:278px}}
+@media(min-width:992px){html body.template-search section.page-header{min-height:222px}}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
