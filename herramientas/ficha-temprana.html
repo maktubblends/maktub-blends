@@ -1,0 +1,38 @@
+<script id="mk-ficha-temprana">/* Ficha de producto: arma la zona de compra mientras se lee la página, antes del primer pintado. Los scripts diferidos encuentran todo hecho y no lo vuelven a mover. */
+(function(){try{
+var d=document,b=d.body;if(!b||!b.classList.contains("template-product"))return;
+var sp=d.getElementById("single-product"),form=sp&&sp.querySelector("form.js-product-form");if(!form)return;
+var btn=form.querySelector(".js-addtocart");
+/* Comprar ahora + fila de botones */
+if(btn&&!sp.querySelector(".mk-v14-now")){
+ var now=d.createElement("button");now.type="button";now.className="mk-v14-now";now.textContent="Comprar ahora";
+ now.addEventListener("click",function(){var bt=form.querySelector(".js-addtocart:not(.js-addtocart-placeholder)")||btn;
+  if(bt.disabled||/sin stock|agotado/i.test(bt.value||bt.textContent))return;
+  now.disabled=true;now.textContent="Agregando…";var fd=new FormData(form);fd.delete("zipcode");fd.delete("after_calculation");
+  fetch(form.getAttribute("action")||"/comprar/",{method:"POST",body:fd,credentials:"same-origin"}).then(function(){location.href="/comprar/"}).catch(function(){now.disabled=false;now.textContent="Comprar ahora";bt.click()})});
+ var row=[].filter.call(form.children,function(c){return c.querySelector&&c.querySelector(".js-addtocart")})[0];
+ if(row){var w=d.createElement("div");w.className="mk-v18-btns";row.insertAdjacentElement("afterend",w);[].forEach.call(row.querySelectorAll(".js-addtocart"),function(e){w.appendChild(e)});w.appendChild(now)}
+}
+/* Disponibilidad */
+var st=form.querySelector(".js-product-stock");
+if(st&&!st.dataset.mk){var sa=st.parentNode,so=sa.closest(".form-row");if(so){st.dataset.mk="1";sa.classList.add("mk-stock-old");
+ var sr=d.createElement("div");sr.className="mk-stock";sr.setAttribute("aria-live","polite");var sn=so.querySelector(".col-8"),mq=matchMedia("(max-width:767px)");
+ var place=function(){mq.matches&&sn?(so.classList.add("mk-stock-row"),sn.appendChild(sr)):(so.classList.remove("mk-stock-row"),so.appendChild(sr))};
+ var paint=function(){var n=parseInt((st.textContent||"").replace(/\D/g,""),10);!isNaN(n)&&n<=0?sr.style.display="none":(sr.style.display="",!isNaN(n)&&n<=5?(sr.className="mk-stock mk-stock-low",sr.innerHTML='<span class="mk-stock-dot" aria-hidden="true"></span><span><b>'+(1===n?"¡Queda solo 1 unidad!":"¡Quedan solo "+n+" unidades!")+"</b> Pedilo antes de que se agote.</span>"):(sr.className="mk-stock",sr.innerHTML='<span class="mk-stock-dot" aria-hidden="true"></span><span><b>En stock</b></span>'))};
+ place();mq.addEventListener&&mq.addEventListener("change",place);paint();new MutationObserver(paint).observe(st,{childList:true,subtree:true,characterData:true})}}
+/* Puntos del Club */
+var info=[].filter.call(form.children,function(c){return c.classList.contains("form-row")&&c.querySelector(":scope>.col-1>.product-banner-service-image")})[0];
+var pr=d.querySelector("#price_display, .js-price-display"),pts=form.querySelector(".mk-w-ptsf");
+if(pr&&!pts){pts=d.createElement("div");pts.className="mk-w-pts mk-w-ptsf mk-v34-moved";info?form.insertBefore(pts,info):form.appendChild(pts);
+ var pp=function(){var v=parseFloat(pr.textContent.replace(/[^\d,]/g,"").replace(",","."))||0,q=form.querySelector(".js-quantity-input, input[name=quantity]"),n=q&&parseInt(q.value,10)||1,i=Math.floor(v*n/100);
+  if(i){pts.style.display="";var s=i.toLocaleString("es-AR");pts.innerHTML=window.LS&&LS.customer?'<span class="mk-w-pts-ic">★</span><span>Con esta compra sumás <b>'+s+' puntos</b> del <a href="#" class="mk-open-club">Club Maktub</a>.</span>':'<span class="mk-w-pts-ic">★</span><span>Con esta compra sumás <b>'+s+' puntos</b> del Club Maktub, y <b>300 de regalo</b> al <a href="/account/register">crear tu cuenta</a>.</span>'}else pts.style.display="none"};
+ pp();new MutationObserver(pp).observe(pr,{childList:true,subtree:true,characterData:true});form.addEventListener("input",pp);form.addEventListener("change",pp);form.addEventListener("click",function(){setTimeout(pp,50)})}
+/* Descuento por cantidad */
+if(pts&&!d.getElementById("mk-esc-tab")){var c="",ba=d.querySelectorAll(".breadcrumbs a, .breadcrumb a");for(var k=0;k<ba.length;k++){var m=(ba[k].getAttribute("href")||"").match(/^(?:https?:\/\/[^\/]+)?\/([^\/?#]+)\/?$/);if(m){c=m[1];break}}
+ var P=location.pathname.replace(/\/?$/,"/"),key=/^(te|mate|tragos|endulzantes)$/.test(c)?"g":P==="/productos/infusor-descartable/"?"i":"",h1=d.querySelector("h1");
+ var E={g:{r:[["6 a 9 unidades","3% OFF"],["10 a 14 unidades","5% OFF"],["15 a 19 unidades","8% OFF"],["20 unidades o más","10% OFF"]],n:"Las unidades se pueden combinar entre blends de té, toppings para mate, botánicos para gin tonic y stevia: no hace falta que sean del mismo producto. El descuento se aplica solo en el carrito."},i:{r:[["5 a 9 unidades","5% OFF"],["10 a 24 unidades","8% OFF"],["25 a 49 unidades","10% OFF"],["50 a 99 unidades","15% OFF"],["100 unidades o más","20% OFF"]],n:"El descuento se aplica solo en el carrito."}};
+ if(key&&!(h1&&/^(combo|kit)\b/i.test(h1.textContent.trim()))){var e=E[key],bx=d.createElement("div");bx.className="mk-esc-tab";bx.id="mk-esc-tab";
+  var hd=d.createElement("div");hd.className="mk-esc-tab-h";hd.textContent="Descuento por cantidad";bx.appendChild(hd);var tb=d.createElement("table");
+  e.r.forEach(function(r){var tr=d.createElement("tr"),x=d.createElement("td"),y=d.createElement("td");x.textContent=r[0];y.textContent=r[1];tr.appendChild(x);tr.appendChild(y);tb.appendChild(tr)});
+  bx.appendChild(tb);var nt=d.createElement("p");nt.className="mk-esc-tab-n";nt.textContent=e.n;bx.appendChild(nt);pts.parentNode.insertBefore(bx,pts.nextSibling)}}
+}catch(e){window.console&&console.warn("mk-ficha-temprana",e)}})();</script>
