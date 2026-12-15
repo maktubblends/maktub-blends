@@ -35,4 +35,7 @@ if(pts&&!d.getElementById("mk-esc-tab")){var c="",ba=d.querySelectorAll(".breadc
   var hd=d.createElement("div");hd.className="mk-esc-tab-h";hd.textContent="Descuento por cantidad";bx.appendChild(hd);var tb=d.createElement("table");
   e.r.forEach(function(r){var tr=d.createElement("tr"),x=d.createElement("td"),y=d.createElement("td");x.textContent=r[0];y.textContent=r[1];tr.appendChild(x);tr.appendChild(y);tb.appendChild(tr)});
   bx.appendChild(tb);var nt=d.createElement("p");nt.className="mk-esc-tab-n";nt.textContent=e.n;bx.appendChild(nt);pts.parentNode.insertBefore(bx,pts.nextSibling)}}
+
+/* Precio por taza (té en hebras): lo agregaba diferido al final y empujaba la ficha 25 px; ahora se agrega acá, con la misma regla y el mismo texto. Diferido no lo repite porque ya existe. */
+try{var sp1=d.getElementById("single-product"),h1t=d.querySelector("h1");if(sp1&&h1t&&!sp1.querySelector(".mk-v13-cup")&&/te en hebras/.test((h1t.textContent||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""))){var pd1=sp1.querySelector("h2.js-price-display,.js-price-display"),pn=parseFloat(((pd1&&pd1.textContent)||"").replace(/[^\d,]/g,"").replace(",","."));if(pd1&&pn>0){var cu=d.createElement("div");cu.className="mk-v13-cup";cu.textContent="50 g · rinde aprox. 25 tazas · $"+Math.round(pn/25).toLocaleString("es-AR")+" por taza";(pd1.closest(".d-inline-flex")||pd1).insertAdjacentElement("afterend",cu)}}}catch(e){}
 }catch(e){window.console&&console.warn("mk-ficha-temprana",e)}})();</script>

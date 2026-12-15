@@ -208,3 +208,8 @@ html body.template-blog .page-header .col:has(>h1):not(:has(>.mk-blog-sub))::aft
 @media(min-width:390px) and (max-width:429px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:386px}}
 @media(min-width:430px) and (max-width:991px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:332px}}
 @media(min-width:992px) and (max-width:1199px){html:has([data-store^=category-grid]>[data-component="filter.message"]) body.template-search section.page-header{min-height:278px}}
+/*Prueba piloto (V6-05) solo en Respiro Solar, en celular: si el navegador pinta antes del script de la ficha (que arma stock, botones "Agregar" y "Comprar ahora", puntos y tabla de descuentos), la zona de compra ya ocupa el alto que va a tener (medido a 390 px). Se libera sola al terminar la carga si el script no corriera. No oculta nada.*/
+@media(max-width:767px){
+html:not(.mk-fin):has(link[rel=canonical][href$="/productos/respiro-solar/"]) body.template-product #single-product:not(:has(.mk-v18-btns)) .js-price-container:not(:has(.mk-v13-cup)){min-height:52px}
+html:not(.mk-fin):has(link[rel=canonical][href$="/productos/respiro-solar/"]) body.template-product #single-product:not(:has(.mk-v18-btns)) form.js-product-form>.form-row.mb-2:has(.js-quantity){min-height:477px}
+}
