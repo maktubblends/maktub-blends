@@ -163,13 +163,12 @@ html body #mk-compare-kits>.mk-table-wrap{display:block!important;overflow-x:aut
 html body:not(#a):not(#b) footer .mk-mcols>.mk-mcol:nth-child(-n+2){display:block!important}
 html body:not(#a):not(#b) footer .element-footer>.col>.footer-menu{display:none!important}
 }
-@keyframes mk-ph-cat{to{height:0}}
-/* La reserva de categoría se libera cuando el cuestionario (y en Té el filtro) ya están en la página, no por tiempo; si el script no llega a ponerlos, se cierra sola a los 8 s. Antes la cortaba mk-fin (2,5 s después de load) y, con el hilo principal ocupado, podía cortarse antes de que aparecieran. */
+/* La reserva de categoría dura hasta que el sello coloca los controles livianos (cuestionario plegado y, en Té, el filtro) con sus enlaces de respaldo; después el script diferido los reemplaza en el mismo lugar. Sin temporizadores. */
 /* Categoría en celular (Té: 72 px del cuestionario + 46 del filtro + márgenes = 136 px, medido de 360 a 767 px): reservar arriba de los productos solo lo que esa categoría muestra (Té: cuestionario + filtro por base; Mate y Tragos: solo cuestionario; el resto nada), para que la grilla no salte */
 @media(max-width:767px){
-html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:136px;animation:mk-ph-cat 0s 8s forwards}
-html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:72px;animation:mk-ph-cat 0s 8s forwards}
-html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:78px;animation:mk-ph-cat 0s 8s forwards}
+html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:136px}
+html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:72px}
+html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:78px}
 @keyframes mk-ph{to{height:0}}
 @keyframes mk-ph2{to{position:static;visibility:visible;pointer-events:auto}}
 }
@@ -211,9 +210,9 @@ html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(.mk-fi
 @media(min-width:768px){html body.template-home #mk-home-reviews{min-height:354px}}
 /* Categoría en pantalla grande: reservar arriba de los productos solo lo que muestra cada categoría (Té: filtro por base; Mate y Tragos: cuestionario) */
 @media(min-width:768px){
-html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:117px;animation:mk-ph-cat 0s 8s forwards}
-html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph-cat 0s 8s forwards}
-html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph-cat 0s 8s forwards}
+html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:117px}
+html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px}
+html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px}
 }
 
 /* Páginas de contenido: ya no se ocultan; el pie ordena el contenido antes del primer pintado (mk-pagina-temprana) */
@@ -406,6 +405,10 @@ html:not(.mk-fin):has(.breadcrumbs a[href="/tragos/"]):not(:has(link[rel=canonic
 /* Variante agotada en computadora (sin cantidad): mismo criterio. */
 @media(min-width:992px) and (max-width:1399px){html:not(.mk-fin) body.template-product #single-product:not(:has(.mk-v18-btns)) form.js-product-form>.form-row.mb-2:has(.js-addtocart.nostock):not(:has(.js-quantity)){min-height:128px}}@media(min-width:1400px){html:not(.mk-fin) body.template-product #single-product:not(:has(.mk-v18-btns)) form.js-product-form>.form-row.mb-2:has(.js-addtocart.nostock):not(:has(.js-quantity)){min-height:110px}}
 @media(max-width:351px){html:not(.mk-fin) body.template-product #single-product:not(:has(.mk-v18-btns)) form.js-product-form>.form-row.mb-2:has(.js-addtocart.nostock):not(:has(.js-quantity)){min-height:147px}}
+
+/* Controles livianos del listado (Té, Mate, Tragos): el sello los arma con enlaces de respaldo hasta que llegan los definitivos */
+a.mk-fold-btn,a.mk-fold-btn:hover,a.mk-fold-btn:focus{text-decoration:none!important;color:#003d81}
+details.mk-v23-fdet.mk-shell .mk-audit-links{margin:0;padding:4px 14px 14px;gap:8px}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
