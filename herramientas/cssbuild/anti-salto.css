@@ -34,9 +34,9 @@ html body #mk-compare-kits>.mk-table-wrap{display:block!important;overflow-x:aut
 html body:not(#a):not(#b) footer .mk-mcols>.mk-mcol:nth-child(-n+2){display:block!important}
 html body:not(#a):not(#b) footer .element-footer>.col>.footer-menu{display:none!important}
 }
-/* Categoría en celular: reservar arriba de los productos solo lo que esa categoría muestra (Té: cuestionario + filtro por base; Mate y Tragos: solo cuestionario; el resto nada), para que la grilla no salte */
+/* Categoría en celular (Té: 72 px del cuestionario + 46 del filtro + márgenes = 136 px, medido de 360 a 767 px): reservar arriba de los productos solo lo que esa categoría muestra (Té: cuestionario + filtro por base; Mate y Tragos: solo cuestionario; el resto nada), para que la grilla no salte */
 @media(max-width:767px){
-html:not(.mk-fin):has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:130px}
+html:not(.mk-fin):has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:136px}
 html:not(.mk-fin):has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:72px}
 html:not(.mk-fin):has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:78px}
 @keyframes mk-ph{to{height:0}}
