@@ -409,6 +409,11 @@ html:not(.mk-fin):has(.breadcrumbs a[href="/tragos/"]):not(:has(link[rel=canonic
 /* Controles livianos del listado (Té, Mate, Tragos): el sello los arma con enlaces de respaldo hasta que llegan los definitivos */
 a.mk-fold-btn,a.mk-fold-btn:hover,a.mk-fold-btn:focus{text-decoration:none!important;color:#003d81}
 details.mk-v23-fdet.mk-shell .mk-audit-links{margin:0;padding:4px 14px 14px;gap:8px}
+
+/* Preparación: los enlaces internos (#mk-preparar-N) dejan el título debajo de la cabecera fija (113 px en celular, 206 px desde 768 px) y la foto conserva margen y orden aunque Tiendanube quite los estilos del contenido */
+html:has(link[rel=canonical][href$="/preparacion/"]) h3[id^="mk-preparar-"]{scroll-margin-top:126px}
+@media(min-width:768px){html:has(link[rel=canonical][href$="/preparacion/"]) h3[id^="mk-preparar-"]{scroll-margin-top:220px}}
+html:has(link[rel=canonical][href$="/preparacion/"]) body:not(#mk):not(#mk-typo) .col-md-10>p.mk-prep-photo-second{margin:12px auto 16px!important;order:0!important}
 :root{--mk-css:1}
 
 /*copias de estilos que los scripts agregan tarde*/
