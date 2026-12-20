@@ -34,11 +34,13 @@ html body #mk-compare-kits>.mk-table-wrap{display:block!important;overflow-x:aut
 html body:not(#a):not(#b) footer .mk-mcols>.mk-mcol:nth-child(-n+2){display:block!important}
 html body:not(#a):not(#b) footer .element-footer>.col>.footer-menu{display:none!important}
 }
+@keyframes mk-ph-cat{to{height:0}}
+/* La reserva de categoría se libera cuando el cuestionario (y en Té el filtro) ya están en la página, no por tiempo; si el script no llega a ponerlos, se cierra sola a los 8 s. Antes la cortaba mk-fin (2,5 s después de load) y, con el hilo principal ocupado, podía cortarse antes de que aparecieran. */
 /* Categoría en celular (Té: 72 px del cuestionario + 46 del filtro + márgenes = 136 px, medido de 360 a 767 px): reservar arriba de los productos solo lo que esa categoría muestra (Té: cuestionario + filtro por base; Mate y Tragos: solo cuestionario; el resto nada), para que la grilla no salte */
 @media(max-width:767px){
-html:not(.mk-fin):has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:136px}
-html:not(.mk-fin):has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:72px}
-html:not(.mk-fin):has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:78px}
+html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:136px;animation:mk-ph-cat 0s 8s forwards}
+html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:72px;animation:mk-ph-cat 0s 8s forwards}
+html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:78px;animation:mk-ph-cat 0s 8s forwards}
 @keyframes mk-ph{to{height:0}}
 @keyframes mk-ph2{to{position:static;visibility:visible;pointer-events:auto}}
 }
@@ -80,9 +82,9 @@ html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(.mk-fi
 @media(min-width:768px){html body.template-home #mk-home-reviews{min-height:354px}}
 /* Categoría en pantalla grande: reservar arriba de los productos solo lo que muestra cada categoría (Té: filtro por base; Mate y Tragos: cuestionario) */
 @media(min-width:768px){
-html:not(.mk-fin):has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:117px}
-html:not(.mk-fin):has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px}
-html:not(.mk-fin):has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px}
+html:has(link[rel=canonical][href$="/te/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-v23-fdet):has(.mk-w-quiz-section))::before{content:"";display:block;height:117px;animation:mk-ph-cat 0s 8s forwards}
+html:has(link[rel=canonical][href$="/mate/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph-cat 0s 8s forwards}
+html:has(link[rel=canonical][href$="/tragos/"]) body.template-category .category-body .container>.row>.col:not(.d-none):not(:has(.mk-w-quiz-section))::before{content:"";display:block;height:92px;animation:mk-ph-cat 0s 8s forwards}
 }
 
 /* Páginas de contenido: ya no se ocultan; el pie ordena el contenido antes del primer pintado (mk-pagina-temprana) */
