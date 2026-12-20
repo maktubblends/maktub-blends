@@ -285,3 +285,7 @@ details.mk-v23-fdet.mk-shell .mk-audit-links{margin:0;padding:4px 14px 14px;gap:
 html:has(link[rel=canonical][href$="/preparacion/"]) h3[id^="mk-preparar-"]{scroll-margin-top:126px}
 @media(min-width:768px){html:has(link[rel=canonical][href$="/preparacion/"]) h3[id^="mk-preparar-"]{scroll-margin-top:220px}}
 html:has(link[rel=canonical][href$="/preparacion/"]) body:not(#mk):not(#mk-typo) .col-md-10>p.mk-prep-photo-second{margin:12px auto 16px!important;order:0!important}
+
+/* Cuestionario "Encontrá tu blend": un salto directo (#encontra-tu-blend) deja el título debajo de la cabecera fija (113 px en celular, 206 px desde 768 px) */
+#encontra-tu-blend{scroll-margin-top:126px}
+@media(min-width:768px){#encontra-tu-blend{scroll-margin-top:220px}}
