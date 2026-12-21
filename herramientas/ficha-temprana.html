@@ -1,9 +1,9 @@
-<script id="mk-ficha-temprana">/* Ficha de producto: arma la zona de compra mientras se lee la página, antes del primer pintado. Los scripts diferidos encuentran todo hecho y no lo vuelven a mover. */
+<script id="mk-ficha-temprana">/* Ficha: arma la zona de compra mientras se lee la página. */
 (function(){try{
 var d=document,b=d.body;if(!b||!b.classList.contains("template-product"))return;
 var sp=d.getElementById("single-product"),form=sp&&sp.querySelector("form.js-product-form");if(!form)return;
 var btn=form.querySelector(".js-addtocart");
-/* Comprar ahora + fila de botones */
+
 if(btn&&!sp.querySelector(".mk-v14-now")){
  var now=d.createElement("button");now.type="button";now.className="mk-v14-now";now.textContent="Comprar ahora";
  now.addEventListener("click",function(){var bt=form.querySelector(".js-addtocart:not(.js-addtocart-placeholder)")||btn;
@@ -13,21 +13,21 @@ if(btn&&!sp.querySelector(".mk-v14-now")){
  var row=[].filter.call(form.children,function(c){return c.querySelector&&c.querySelector(".js-addtocart")})[0];
  if(row){var w=d.createElement("div");w.className="mk-v18-btns";row.insertAdjacentElement("afterend",w);[].forEach.call(row.querySelectorAll(".js-addtocart"),function(e){w.appendChild(e)});w.appendChild(now)}
 }
-/* Disponibilidad */
+
 var st=form.querySelector(".js-product-stock");
 if(st&&!st.dataset.mk){var sa=st.parentNode,so=sa.closest(".form-row");if(so){st.dataset.mk="1";sa.classList.add("mk-stock-old");
  var sr=d.createElement("div");sr.className="mk-stock";sr.setAttribute("aria-live","polite");var sn=so.querySelector(".col-8"),mq=matchMedia("(max-width:767px)");
  var place=function(){mq.matches&&sn?(so.classList.add("mk-stock-row"),sn.appendChild(sr)):(so.classList.remove("mk-stock-row"),so.appendChild(sr))};
  var paint=function(){var n=parseInt((st.textContent||"").replace(/\D/g,""),10);!isNaN(n)&&n<=0?sr.style.display="none":(sr.style.display="",!isNaN(n)&&n<=5?(sr.className="mk-stock mk-stock-low",sr.innerHTML='<span class="mk-stock-dot" aria-hidden="true"></span><span><b>'+(1===n?"¡Queda solo 1 unidad!":"¡Quedan solo "+n+" unidades!")+"</b> Pedilo antes de que se agote.</span>"):(sr.className="mk-stock",sr.innerHTML='<span class="mk-stock-dot" aria-hidden="true"></span><span><b>En stock</b></span>'))};
  place();mq.addEventListener&&mq.addEventListener("change",place);paint();new MutationObserver(paint).observe(st,{childList:true,subtree:true,characterData:true})}}
-/* Puntos del Club */
+
 var info=[].filter.call(form.children,function(c){return c.classList.contains("form-row")&&c.querySelector(":scope>.col-1>.product-banner-service-image")})[0];
 var pr=d.querySelector("#price_display, .js-price-display"),pts=form.querySelector(".mk-w-ptsf");
 if(pr&&!pts){pts=d.createElement("div");pts.className="mk-w-pts mk-w-ptsf mk-v34-moved";info?form.insertBefore(pts,info):form.appendChild(pts);
  var pp=function(){var v=parseFloat(pr.textContent.replace(/[^\d,]/g,"").replace(",","."))||0,q=form.querySelector(".js-quantity-input, input[name=quantity]"),n=q&&parseInt(q.value,10)||1,i=Math.floor(v*n/100);
   if(i){pts.style.display="";var s=i.toLocaleString("es-AR");pts.innerHTML=window.LS&&LS.customer?'<span class="mk-w-pts-ic">★</span><span>Con esta compra sumás <b>'+s+' puntos</b> del <a href="#" class="mk-open-club">Club Maktub</a>.</span>':'<span class="mk-w-pts-ic">★</span><span>Con esta compra sumás <b>'+s+' puntos</b> del Club Maktub, y <b>300 de regalo</b> al <a href="/account/register">crear tu cuenta</a>.</span>'}else pts.style.display="none"};
  pp();new MutationObserver(pp).observe(pr,{childList:true,subtree:true,characterData:true});form.addEventListener("input",pp);form.addEventListener("change",pp);form.addEventListener("click",function(){setTimeout(pp,50)})}
-/* Descuento por cantidad */
+
 if(pts&&!d.getElementById("mk-esc-tab")){var c="",ba=d.querySelectorAll(".breadcrumbs a, .breadcrumb a");for(var k=0;k<ba.length;k++){var m=(ba[k].getAttribute("href")||"").match(/^(?:https?:\/\/[^\/]+)?\/([^\/?#]+)\/?$/);if(m){c=m[1];break}}
  var P=location.pathname.replace(/\/?$/,"/"),key=/^(te|mate|tragos|endulzantes)$/.test(c)?"g":P==="/productos/infusor-descartable/"?"i":"",h1=d.querySelector("h1");
  var E={g:{r:[["6 a 9 unidades","3% OFF"],["10 a 14 unidades","5% OFF"],["15 a 19 unidades","8% OFF"],["20 unidades o más","10% OFF"]],n:"Las unidades se pueden combinar entre blends de té, toppings para mate, botánicos para gin tonic y stevia: no hace falta que sean del mismo producto. El descuento se aplica solo en el carrito."},i:{r:[["5 a 9 unidades","5% OFF"],["10 a 24 unidades","8% OFF"],["25 a 49 unidades","10% OFF"],["50 a 99 unidades","15% OFF"],["100 unidades o más","20% OFF"]],n:"El descuento se aplica solo en el carrito."}};
@@ -36,13 +36,13 @@ if(pts&&!d.getElementById("mk-esc-tab")){var c="",ba=d.querySelectorAll(".breadc
   e.r.forEach(function(r){var tr=d.createElement("tr"),x=d.createElement("td"),y=d.createElement("td");x.textContent=r[0];y.textContent=r[1];tr.appendChild(x);tr.appendChild(y);tb.appendChild(tr)});
   bx.appendChild(tb);var nt=d.createElement("p");nt.className="mk-esc-tab-n";nt.textContent=e.n;bx.appendChild(nt);pts.parentNode.insertBefore(bx,pts.nextSibling)}}
 
-/* Precio por taza (té en hebras; no en accesorios como el Infusor descartable, cuyo título también dice "té en hebras"): lo agregaba diferido al final y empujaba la ficha 25 px; ahora se agrega acá, con la misma regla y el mismo texto. Diferido no lo repite porque ya existe. */
+
 try{var sp1=d.getElementById("single-product"),h1t=d.querySelector("h1");if(sp1&&h1t&&!sp1.querySelector(".mk-v13-cup")&&/te en hebras/.test((h1t.textContent||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""))&&!/^\s*infusor/i.test(h1t.textContent||"")){var pd1=sp1.querySelector("h2.js-price-display,.js-price-display"),pn=parseFloat(((pd1&&pd1.textContent)||"").replace(/[^\d,]/g,"").replace(",","."));if(pd1&&pn>0){var cu=d.createElement("div");cu.className="mk-v13-cup";cu.textContent="50 g · rinde aprox. 25 tazas · $"+Math.round(pn/25).toLocaleString("es-AR")+" por taza";(pd1.closest(".d-inline-flex")||pd1).insertAdjacentElement("afterend",cu)}}}catch(e){}
 
-/* Ahorro en combos y kits (V22): el recuadro verde "Antes … · Ahorrás …" se arma acá, con el mismo código que en diferido (que después lo encuentra hecho). Antes aparecía tarde y empujaba la ficha unos 120 px. */
+
 try{(function(){"use strict";var IND={"combo-matero":15000,"combo-ritual-te":25500,"combo-digestivo":16200,"kit-relajate":21300,"kit-inicial":0,"kit-intermedio":0,"kit-avanzado":0};
 var SHIP=11000,KITS={"kit-inicial":1,"kit-intermedio":1,"kit-avanzado":1},ALL=Object.assign({},IND,{"combo-energizate":0,"combo-gin-tonic":0});
-/* sus estilos ya están en maktub-estilos.css */
+
 function money(n){return new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(Math.round(n))}
 function box(slug,price,cmp){var ind=cmp;if(!ind||!price||price>=ind)return null;var d=document.createElement("div");d.className="mk-v22-sv";var save=ind-price,pct=Math.round(save/ind*100);
 var l1=document.createElement("span");l1.innerHTML="Antes: <s></s> · <b></b>";l1.querySelector("s").textContent=money(ind);l1.querySelector("b").textContent="Ahorrás "+money(save)+" ("+pct+"%)";d.appendChild(l1);
@@ -50,14 +50,14 @@ if(KITS[slug]){l1.querySelector("s").textContent=money(price+save+SHIP);l1.query
 function cmpOf(root){var q=root.querySelector(".js-compare-price-display");return q?Number((q.textContent||"").replace(/[^\d,]/g,"").replace(",",".")):0}function priceOf(root){var p=root.querySelector(".js-price-display[data-product-price]");if(p&&Number(p.dataset.productPrice))return Number(p.dataset.productPrice)/100;var t=root.querySelector(".js-price-display");return t?Number((t.textContent||"").replace(/[^\d,]/g,"").replace(",",".")):0}
 function ficha(){var slug=(location.pathname.split("/")[2]||"");if(!/^\/productos\//.test(location.pathname)||!(slug in ALL))return;var sp=document.getElementById("single-product")||document;if(sp.querySelector(".mk-v22-sv"))return;var pc=sp.querySelector(".js-price-container");if(!pc)return;var bx=box(slug,priceOf(pc),cmpOf(pc));if(!bx)return;(pc.closest(".col")||sp).classList.add("mk-v22-on");pc.insertAdjacentElement("afterend",bx)}
 ficha()})()}catch(e){}
-/* "Incluye:" de combos y kit Relajate: mismo texto y lugar que en diferido (que después lo encuentra hecho y no lo repite). Aparecía unos segundos después y empujaba la zona de compra. */
+
 try{(function(){var e=(location.pathname.match(/\/productos\/([^\/]+)/)||[])[1]||"",a={"combo-ritual-te":"5 blends de té en hebras (Picante Botánico, Mezcla de Momentos, Celestial, Armonía Herbal y Maktub de la Casa) + 5 infusores descartables","combo-digestivo":"2 blends de té (Respiro Solar y Poesía de Tisana) + 2 toppings para mate (Estilo Cordobés y Jardín Serrano) + 2 infusores reutilizables","combo-energizate":"2 blends de té (Cosecha de Sensaciones y Revitalízate) + 3 toppings para mate (Despertar Power, Acuarela Marina y Renomate) + 2 infusores reutilizables","kit-relajate":"3 blends de té (Tranquilidad Zen, Rayito de Sol y Melodía Verde) + 2 toppings para mate (Refugio Zen y Atardecer de Canela) + 3 infusores reutilizables","combo-matero":"5 toppings para mate (Tango Pasión, Amate, Místico, Ráfaga Tropical y Delicia Exótica)","combo-gin-tonic":"1 botánico a elección + 1 infusor reutilizable + 2 mezcladores + 2 marcadores de copa"};if(!a[e]||d.querySelector(".mk-incl"))return;var t=d.querySelector(".section-single-product .js-price-container");if(!t)return;var n=d.createElement("div");n.className="mk-incl";n.innerHTML="<strong>Incluye:</strong> "+a[e];t.parentNode.insertBefore(n,t.nextSibling)})()}catch(e){}
-/* Aviso de envío gratis: mismo texto que pone diferido según el carrito ("te faltan …", kit emprendedor, gift card). Guarda el original igual que diferido para que este lo siga actualizando. Antes cambiaba de una a dos líneas unos segundos después. */
+
 try{(function(){var a=d.querySelector(".js-free-shipping-minimum-message");if(!a||a.dataset.mkOrig)return;var e=d.querySelector(".js-subtotal-price[data-priceraw]"),t=e?+e.getAttribute("data-priceraw")/100:0,o=0,r=d.querySelector(".js-ship-free-rest .bar-progress-condition");if(r){var ro=r.textContent.trim();o=parseFloat(ro.replace(/[^\d,]/g,"").replace(",","."))||0}a.dataset.mkOrig=a.innerHTML;var n=a.textContent.match(/\$\s*([\d.]+)/),i=n?parseFloat(n[1].replace(/\./g,"")):0;i&&(a.dataset.mkThr=i);o=o||i||0;var s=(d.querySelector("h1")||{}).textContent||"";if(/gift card/i.test(s)){a.style.display="none";return}var c=/kit emprendedor/i.test(s)?"<strong>Envío gratis</strong> eligiendo punto de retiro (no incluye envío a domicilio)":t>0&&o>t?"<strong>Envío gratis a sucursal</strong> desde $"+Math.round(o).toLocaleString("es-AR")+" · te faltan <strong>$"+Math.ceil(o-t).toLocaleString("es-AR")+"</strong>":null;c&&a.innerHTML!==c&&(a.innerHTML=c)})()}catch(e){}
-/* Botánicos: "Aprox. $X por gin tonic" debajo del precio, mismo elemento y regla que diferido (que después lo encuentra hecho). Aparecía tarde y empujaba la ficha 40 px. Solo si la descripción no trae "Rinde aproximadamente N tazas" (ese caso lo sigue armando diferido). */
+
 try{(function(){if(d.querySelector(".mk-w-cup"))return;var o=d.querySelector(".breadcrumbs");if(!o||!/bot[aá]nicos/i.test(o.textContent))return;var ds=d.querySelector("#product-description,.product-description,[data-store^=product-description]");if(ds&&/Rinde aproximadamente\s*\d+\s*tazas/i.test(ds.textContent))return;var r=d.querySelector(".section-single-product #price_display");if(!r)return;var e=2,t="gin tonic",n=d.createElement("div");n.className="mk-w-cup";n.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1.5 17a1.5 1.5 0 0 1-1.5 1.4h-4A1.5 1.5 0 0 1 8.5 20z"/><path d="M7.6 9h8.8"/><circle cx="11" cy="13" r="1"/><circle cx="13.5" cy="16" r=".8"/></svg><span></span>';function c(){var a=parseInt(r.getAttribute("data-product-price"),10);a?(n.style.display="",n.querySelector("span").textContent="Aprox. $"+Math.round(a/100/e).toLocaleString("es-AR")+" por "+t):n.style.display="none"}c();var x=r.closest(".js-price-container")||r.parentElement;x.parentNode.insertBefore(n,x.nextSibling);new MutationObserver(c).observe(r,{attributes:!0,childList:!0,characterData:!0,subtree:!0})})()}catch(e){}
-/* Etiquetas de variantes ("Base de té:", "Momento sugerido:"): mismo texto que pone diferido, desde el principio. Con las etiquetas a 14 px el texto final ocupa una línea más en celular y aparecía tarde. */
+
 try{(function(){var N=function(x){return(x||"").replace(/\s+/g," ").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()};[].forEach.call(d.querySelectorAll(".js-product-variants-group"),function(g){var op=[].map.call(g.querySelectorAll("option"),function(x){return N(x.textContent)}),l=g.querySelector("label.d-block");if(!l||!op.length)return;var tx=op.every(function(x){return/^te (verde|rojo|negro)$/.test(x)})?"Base de té: ":op.every(function(x){return/^(relajantes|energizantes)$/.test(x)})?"Momento sugerido: ":null;if(tx)[].forEach.call(l.childNodes,function(n){3===n.nodeType&&(n.textContent=tx)})})})()}catch(e){}
-/* "Más vendido" sobre el título: si la lista de más vendidos ya está guardada en este navegador (la arma diferido), el distintivo se pone acá; si no, lo sigue poniendo diferido cuando la obtiene. */
+
 try{(function(){var c=JSON.parse(localStorage.getItem("mkV15Top")||"null");if(!c||!c.l||Date.now()-c.t>=864e5)return;var m=location.pathname.match(/\/productos\/([^\/?#]+)/),h=d.querySelector("h1");if(!m||!h||d.querySelector(".mk-v15-toph")||c.l.indexOf(m[1])<0)return;var p=d.createElement("span");p.className="mk-v15-toph";p.textContent="Más vendido";h.insertAdjacentElement("beforebegin",p)})()}catch(e){}
 }catch(e){window.console&&console.warn("mk-ficha-temprana",e)}})();</script>

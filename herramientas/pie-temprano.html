@@ -26,4 +26,6 @@ try{!function(){function t(){var t=document.querySelector("footer .row.element-f
   }
   var n=0;function run(){if(!apply()&&++n<30)setTimeout(run,250)}run();
 })();
-try{var F0=document.querySelector("footer");F0&&[].forEach.call(F0.querySelectorAll("h4"),function(e){var t=document.createElement("h3");t.className=e.className,t.innerHTML=e.innerHTML,[].forEach.call(e.attributes,function(e){"class"!==e.name&&t.setAttribute(e.name,e.value)}),e.parentNode.replaceChild(t,e)})}catch(e){}</script>
+try{var F0=document.querySelector("footer");F0&&[].forEach.call(F0.querySelectorAll("h4"),function(e){var t=document.createElement("h3");t.className=e.className,t.innerHTML=e.innerHTML,[].forEach.call(e.attributes,function(e){"class"!==e.name&&t.setAttribute(e.name,e.value)}),e.parentNode.replaceChild(t,e)})}catch(e){}
+try{var F1=document.querySelector("footer");F1&&[].forEach.call(F1.querySelectorAll('.mk-fcols a[href*="/venta-mayorista"],.mk-mcols a[href*="/venta-mayorista"]'),function(a){if(/^venta mayorista$/i.test(a.textContent.trim())){var l=a.closest("li");if(l&&!(l.nextElementSibling&&l.nextElementSibling.classList.contains("mk-v29-li"))){var n=l.cloneNode(!0),b=n.querySelector("a");n.classList.add("mk-v29-li");b.href="https://maktubmayorista.netlify.app/";b.target="_blank";b.rel="noopener";b.textContent=/^[A-ZÁÉÍÓÚ\s]+$/.test(a.textContent.trim())?"VENTA MAYORISTA Y EXPORTACIÓN":"Venta mayorista y exportación";l.insertAdjacentElement("afterend",n)}}})}catch(e){}
+</script>
