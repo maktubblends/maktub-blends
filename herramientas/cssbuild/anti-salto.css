@@ -295,3 +295,6 @@ html:has(link[rel=canonical][href$="/preparacion/"]) body:not(#mk):not(#mk-typo)
 
 /* Pie: la fila inferior sin contenido visible (sin imagen, enlace, iframe, svg ni canvas) no ocupa lugar desde el primer render; mismo efecto que .mk-empty, que sigue vigente */
 footer .divider+.row.element-footer:not(:has(img,iframe,a,svg,canvas)){margin:0!important;max-height:0;overflow:hidden}
+
+/* Cuestionario con ancla en celular: el primer paso inerte ocupa el alto real hasta que llega el definitivo; si el script no llega en 9 s, se retira (sin espacio en blanco permanente) */
+.mk-hsh{animation:mk-hsh 1ms linear 9s forwards}@keyframes mk-hsh{to{display:none;visibility:hidden;position:absolute;height:0;overflow:hidden}}
