@@ -19,21 +19,6 @@ Los archivos están en commits inmutables de GitHub (jsDelivr fijado por sha com
 ## Contenidos de páginas (compartidos por todos los temas)
 Preparación (1720427), Club Maktub (3374491) y Venta mayorista (3374338) sirven contenido **nativo** (`mk-nativo`). Respaldo del contenido original del editor, con SHA-256, en `herramientas/respaldo/paginas/*-editor-20261221.html`; registros en `ETAPA2/3/4-*.md`. Las páginas se guardan en la tienda, no en el tema: cambiar de tema NO las cambia.
 
-## A. Volver a a1fcdf1 (tema 15118984) — compatible con las páginas nativas
-Es la reversión normal si la versión definitiva (f443701) falla tras publicarla.
-1. Admin > Diseño > Temas: en 15118984 "Amazonas - Principal", elegir "Publicar". Efecto inmediato; no hay que tocar páginas.
-2. Verificar en la tienda: el HTML referencia `maktub-blends@a1fcdf1ca833…` y no `f4437016e9cc…`.
-3. Verificar `/preparacion/` (siete enlaces), `/club-maktub/` y `/venta-mayorista/` (botones), sin recuadros duplicados.
-Si 15118984 se hubiera editado: crear un borrador, pegar sello y CSS cambiando `f4437016e9cce57a465b88e658e50dcbe40b750f` por `a1fcdf1ca8336c1477415aad51b8af2c9a415082` (en sello, 2 apariciones, y en CSS).
-
-## B. Volver a 433e0eb (tema 15109789) — requiere restaurar antes el contenido original
-433e0eb es anterior a la migración: reconstruye esas tres páginas por script y espera el contenido original. Con contenido nativo se duplicarían recuadros y botones. Orden obligatorio:
-1. Restaurar en el editor de cada página (Preparación, Club Maktub, Venta mayorista) el HTML de `herramientas/respaldo/paginas/<pagina>-editor-20261221.html`, verificando su SHA-256 (preparación `e042ca6b…2763`, club `c6ebda7d…c39a`, venta `40083841…2ec0`). Para pegarlo: clic real dentro del editor y luego `mceSetContent`, o pegar en "código fuente"; confirmar que "Guardar" quede activo y guardar.
-2. Verificar que ninguna de las tres páginas conserva `mk-nativo` ni recuadros duplicados.
-3. Recién entonces publicar 15109789 y confirmar que el HTML referencia `maktub-blends@433e0eb774ab…`.
-4. Verificar navegación, fichas, carrito y las tres páginas.
-No revertir al tema anterior mientras las páginas sigan nativas.
-
 ## A. Reversión rápida a a1fcdf1 (tema 15118984)
 Compatible con las páginas nativas; no hay que tocar páginas.
 1. Admin > Diseño > Temas: en 15118984 «Amazonas - Borrador de soporte», elegir «Publicar». Efecto inmediato.
