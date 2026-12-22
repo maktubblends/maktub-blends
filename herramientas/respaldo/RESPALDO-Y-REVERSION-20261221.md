@@ -35,3 +35,12 @@ Ya no hay tema asociado (15109789 eliminado). Además exigiría restaurar antes 
 
 ## Contenidos nativos vigentes (repositorio)
 `herramientas/paginas-nativas/`: preparación `233b5f99…`, club-maktub `e7b3d60b…`, venta-mayorista `46b366d1…` (SHA-256 de los archivos). Venta mayorista se actualizó el 21/12: el texto de escala pasó de «3 % desde 6 unidades al 10 % desde 20» a «3 % desde 3 unidades al 10 % desde 15», publicado en la tienda.
+
+## Borrador de optimización 15168613 «Amazonas - Borrador auditoria 0e76154» (NO publicado)
+Tema publicado vigente: 15164673 (`0e76154`), **sin modificar**. Soporte: 15118984 (`a1fcdf1`), conservado.
+Cada etapa es un commit en `ajustes-20261211` y se activa en el borrador cambiando la sha en su CSS (1 aparición) y su sello (2 apariciones). Para revertir una etapa: reemplazar esa sha por la de la etapa anterior (o por `0e76154…` para volver al estado publicado), guardar con «Guardar borrador» (nunca «Publicar») y verificar recargando.
+| Etapa | Commit | Contenido |
+|---|---|---|
+| Auditoría | `44a1d3884d9929e6ddac6d0ff85fad67c117f653` | Carrito (zona de clic en escritorio), filtros sin truncar, popup del Club diferido durante interacciones |
+| 1 | `e1234220af8840ef9fac9688b648d82ed6697747` | Reglas CSS extra del tema publicado pasadas al repositorio (tabla TITANPush oculta, tarjetas relacionadas compactas, barra de categorías y encabezado no fijos en escritorio); el CSS del tema queda solo con 2 `@import` |
+Las reglas extra del CSS publicado (15164673) siguen ahí y son equivalentes a las del repositorio: no hace falta tocarlas mientras no se publique el borrador. Si se publicara el borrador, el CSS del tema ya no las contiene porque viven en `maktub-estilos.css`.
