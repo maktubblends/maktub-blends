@@ -451,3 +451,5 @@ html body.mk-club-page .mk-nums .mk-num,html body.template-page:where(html:is(:h
 html::after{content:"";position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none;background:url(https://www.maktubblends.com.ar/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js) no-repeat}
 /* FAQ: botón de WhatsApp en verde de WhatsApp */
 html body details.mk-faq-item~.mk-audit-box .mk-audit-links>a[href*="wa.me"]:not(#mkx){background:#25D366!important;border-color:#25D366!important;color:#fff!important}html body details.mk-faq-item~.mk-audit-box .mk-audit-links>a[href*="wa.me"]:not(#mkx):hover{background:#1ebe5a!important;border-color:#1ebe5a!important}
+
+/*mk-prep-chips-2col*/@media(max-width:767px){html body:not(#mk):not(#mk-typo):not(#mkp) .mk-prep-nav-first .mk-audit-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body:not(#mk):not(#mk-typo):not(#mkp) .mk-prep-nav-first .mk-audit-links>a{width:auto!important;min-width:0!important;padding:9px 8px!important;justify-content:center!important;text-align:center!important;white-space:normal!important;line-height:1.2!important}}
