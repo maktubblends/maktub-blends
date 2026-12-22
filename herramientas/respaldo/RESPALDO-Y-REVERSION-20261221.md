@@ -1,24 +1,34 @@
-# Respaldo de la versión publicada y reversión (2026-12-21)
+# Respaldo y reversión (actualizado en la Etapa 5, 2026-12-21)
 
-## Estado congelado
-- Candidata: commit `da1fdc4a73cca613edd66fe74c01d3854fab220c` (rama ajustes-20261211), tema borrador **15118984** "Amazonas - Trabajo estabilidad". Sello 59.280 caracteres (límite 61.400).
-- Publicada: tema **15109789**, fijado al commit `433e0eb774ab7af6d403d7e6cdab5a9dc805f48d`.
-  - Sello: 62.376 caracteres, SHA-256 `4a2ad1ef18de7ae01567bb8adead6cc282a94ebb9f5a16ce1af7df1fc2e67995`
-  - CSS personalizado (147 caracteres, un `@import` al commit 433e0eb): SHA-256 `36968af881ced74d943f2307dec894d9c876c3c4978a9a9b1b2d625dcb0d3793`
-  - Contiene el comentario oculto de activación energética.
-- El borrador 15084412 es un estado anterior (commit 223cf8a1…, sello 64.681); NO es respaldo de la publicada.
+## Temas y revisiones
+| Tema | Título | Estado | Commit fijado |
+|---|---|---|---|
+| 15118984 | Amazonas - Principal | **Publicado** | `a1fcdf1ca8336c1477415aad51b8af2c9a415082` |
+| 15109789 | Amazonas - Borrador | Respaldo anterior, no publicado. No editar, no borrar, no publicar sin restaurar antes los contenidos (ver B) | `433e0eb774ab7af6d403d7e6cdab5a9dc805f48d` |
+| 15164673 | Amazonas - Limpieza final | Borrador de la Etapa 5, **sin publicar** | `6933d335bac5fd48724bb8f1ccdcefa9977603f4` |
 
-## Respaldo
-El respaldo de la versión publicada es el propio tema 15109789: al publicar otro tema, Tiendanube lo deja intacto como no publicado. Todos los archivos que carga están en commits inmutables de GitHub (jsDelivr fijado por sha completo). Condiciones:
-1. No editar ni guardar nada en 15109789 (verificar con los SHA-256 de arriba antes de publicar y antes de revertir).
-2. No borrar el commit 433e0eb ni reescribir la rama (sin force-push).
+Huellas de 15109789 (verificar antes de usarlo): sello 62.376 caracteres, SHA-256 `4a2ad1ef18de7ae01567bb8adead6cc282a94ebb9f5a16ce1af7df1fc2e67995`; CSS 147 caracteres, SHA-256 `36968af881ced74d943f2307dec894d9c876c3c4978a9a9b1b2d625dcb0d3793`.
 
-## Reversión (si algo falla tras publicar)
-1. Admin > Diseño > Temas: en 15109789 (Amazonas, publicada anterior) elegir "Publicar". Efecto inmediato; no requiere tocar código.
-2. Verificar en la tienda pública: el HTML debe referenciar `maktub-blends@433e0eb774ab…` y no `da1fdc4a73cc…`.
-3. Si 15109789 no estuviera disponible: crear un tema desde el borrador 15118984, pegar el sello y el CSS de 15109789 (guardados en ese tema) y reemplazar el sha `da1fdc4a73cc…` por `433e0eb774ab…` en sello y CSS.
-4. Purga: los archivos están fijados por sha, no hace falta purgar jsDelivr.
+Los archivos están en commits inmutables de GitHub (jsDelivr fijado por sha completo): no hace falta purgar. No borrar commits ni reescribir la rama (sin force-push).
 
-## Verificación posterior a la publicación
+## Contenidos de páginas (compartidos por todos los temas)
+Preparación (1720427), Club Maktub (3374491) y Venta mayorista (3374338) sirven contenido **nativo** (`mk-nativo`). Respaldo del contenido original del editor, con SHA-256, en `herramientas/respaldo/paginas/*-editor-20261221.html`; registros en `ETAPA2/3/4-*.md`. Las páginas se guardan en la tienda, no en el tema: cambiar de tema NO las cambia.
+
+## A. Volver a a1fcdf1 (tema 15118984) — compatible con las páginas nativas
+Es la reversión normal si la Etapa 5 (6933d33) falla tras publicarla.
+1. Admin > Diseño > Temas: en 15118984 "Amazonas - Principal", elegir "Publicar". Efecto inmediato; no hay que tocar páginas.
+2. Verificar en la tienda: el HTML referencia `maktub-blends@a1fcdf1ca833…` y no `6933d335bac5…`.
+3. Verificar `/preparacion/` (siete enlaces), `/club-maktub/` y `/venta-mayorista/` (botones), sin recuadros duplicados.
+Si 15118984 se hubiera editado: crear un borrador, pegar sello y CSS cambiando `6933d335bac5fd48724bb8f1ccdcefa9977603f4` por `a1fcdf1ca8336c1477415aad51b8af2c9a415082` (en sello, 2 apariciones, y en CSS).
+
+## B. Volver a 433e0eb (tema 15109789) — requiere restaurar antes el contenido original
+433e0eb es anterior a la migración: reconstruye esas tres páginas por script y espera el contenido original. Con contenido nativo se duplicarían recuadros y botones. Orden obligatorio:
+1. Restaurar en el editor de cada página (Preparación, Club Maktub, Venta mayorista) el HTML de `herramientas/respaldo/paginas/<pagina>-editor-20261221.html`, verificando su SHA-256 (preparación `e042ca6b…2763`, club `c6ebda7d…c39a`, venta `40083841…2ec0`). Para pegarlo: clic real dentro del editor y luego `mceSetContent`, o pegar en "código fuente"; confirmar que "Guardar" quede activo y guardar.
+2. Verificar que ninguna de las tres páginas conserva `mk-nativo` ni recuadros duplicados.
+3. Recién entonces publicar 15109789 y confirmar que el HTML referencia `maktub-blends@433e0eb774ab…`.
+4. Verificar navegación, fichas, carrito y las tres páginas.
+No revertir al tema anterior mientras las páginas sigan nativas.
+
+## Verificación posterior a cualquier publicación
 - `/`, `/te/`, `/mate/`, `/tragos/`, `/productos/`, una ficha, `/cart/`: CLS y consola.
-- `/te/#encontra-tu-blend` en celular: cuestionario plegado y visible.
+- Las tres páginas migradas: enlaces/botones, sin duplicados.
