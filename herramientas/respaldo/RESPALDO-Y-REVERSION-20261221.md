@@ -4,13 +4,13 @@
 Tiendanube renombró los temas al eliminar 15109789. Los títulos de abajo son los actuales.
 | Tema | Título actual | Estado | Commit fijado |
 |---|---|---|---|
-| 15164673 | Amazonas - Principal | **Publicado (vigente)** | `86a8fa56d31e7dc55d236974b8b955f2fb3be4ac` |
+| 15164673 | Amazonas - Principal | **Publicado (vigente)** | `78692f9cb6db0913447ed60a291cdd431d4f1512` |
 | 15118984 | Amazonas - Borrador de soporte | Respaldo para reversión rápida, no publicado. **Conservar** | `a1fcdf1ca8336c1477415aad51b8af2c9a415082` |
 | 15109789 | (eliminado) | Ya no existe; el commit `433e0eb` sigue en GitHub pero no tiene tema asociado | `433e0eb774ab7af6d403d7e6cdab5a9dc805f48d` |
 
-Historial de revisiones de 15164673: `f443701` (publicada el 21/12) → `fbcefdc` (escala de descuentos de fichas = TITANPush 3/6/10/15 unidades: 3/5/8/10 %) → `86a8fa5` (escala del infusor descartable = TITANPush 5/25/50/100: 5/10/15/20 %). Además, el CSS oculta con `#nube-sdk-slot-after_product_detail_name{display:none!important}` la tabla «Cantidad / Descuento» que dibuja TITANPush bajo el nombre del producto (la promoción sigue activa).
+Historial de revisiones de 15164673: `f443701` (publicada el 21/12) → `fbcefdc` (escala de descuentos de fichas = TITANPush 3/6/10/15 unidades: 3/5/8/10 %) → `86a8fa5` (escala del infusor descartable = TITANPush 5/25/50/100: 5/10/15/20 %) → `354de4d` (aviso del carrito con escalas TITANPush, infusor aparte) → `78692f9` (Preparación: botones «Elegí qué vas a preparar» en 2 columnas en móvil). Además, el CSS oculta con `#nube-sdk-slot-after_product_detail_name{display:none!important}` la tabla «Cantidad / Descuento» que dibuja TITANPush bajo el nombre del producto (la promoción sigue activa).
 
-Huellas actuales de 15164673 (guardadas y publicadas): sello 57.849 caracteres, SHA-256 `fa400e774f76d3baed559b62e007f1ea0acc973f6d8d63343facc62d1836a004`; CSS 313 caracteres, SHA-256 `03eb4e1f14cfb74c1da2031b7aba5385672ee160a678cecd18c3f2f9ed9aee0a`. El sello contiene 2 referencias `maktub-blends@86a8fa5…` (+ la de la imagen del catálogo `e308d48…`) y el CSS 1.
+Huellas actuales de 15164673 (guardadas y publicadas): sello 57.849 caracteres, SHA-256 `26290f405e6edb1b729d084531c4437154539cebed867df9ad3b2774ce6a9ff7`; CSS 313 caracteres, SHA-256 `321d4dc9108058ada39fd1e6d55776d44cba298f1a99ac777d40a7ddca56d9e6`. El sello contiene 2 referencias `maktub-blends@78692f9…` (+ la de la imagen del catálogo `e308d48…`) y el CSS 1.
 
 Huellas históricas de f443701: sello 57.880 caracteres, SHA-256 `3997bfec9837b6ccf12d21040580d26558a2abdafb8ca3feccc6622913a97b3f`; CSS 240 caracteres, SHA-256 `8650fb37670b74a809fc5634b60a3f4efdc863d312d33ae42157d690b73996da`.
 
@@ -22,9 +22,9 @@ Preparación (1720427), Club Maktub (3374491) y Venta mayorista (3374338) sirven
 ## A. Reversión rápida a a1fcdf1 (tema 15118984)
 Compatible con las páginas nativas; no hay que tocar páginas.
 1. Admin > Diseño > Temas: en 15118984 «Amazonas - Borrador de soporte», elegir «Publicar». Efecto inmediato.
-2. Verificar en la tienda que el HTML referencia `maktub-blends@a1fcdf1ca833…` y no `86a8fa56d31e…`.
+2. Verificar en la tienda que el HTML referencia `maktub-blends@a1fcdf1ca833…` y no `78692f9cb6db…`.
 3. Verificar `/preparacion/`, `/club-maktub/` y `/venta-mayorista/` (enlaces/botones), sin recuadros duplicados.
-Nota: a1fcdf1 no incluye la regla CSS que oculta la tabla de TITANPush ni las escalas corregidas; tras revertir, hay que volver a pegar esa regla en el CSS del tema publicado si se quiere mantener oculta. Una reversión intermedia a `f443701` o `fbcefdc` se hace en 15164673 cambiando en el sello (2 apariciones) y en el CSS (1) la sha `86a8fa56d31e7dc55d236974b8b955f2fb3be4ac` por la deseada.
+Nota: a1fcdf1 no incluye la regla CSS que oculta la tabla de TITANPush ni las escalas corregidas; tras revertir, hay que volver a pegar esa regla en el CSS del tema publicado si se quiere mantener oculta. Una reversión intermedia a `f443701` o `fbcefdc` se hace en 15164673 cambiando en el sello (2 apariciones) y en el CSS (1) la sha `78692f9cb6db0913447ed60a291cdd431d4f1512` por la deseada.
 
 ## B. Volver a 433e0eb
 Ya no hay tema asociado (15109789 eliminado). Además exigiría restaurar antes el contenido original de las tres páginas (`herramientas/respaldo/paginas/*-editor-20261221.html`). No recomendado.
