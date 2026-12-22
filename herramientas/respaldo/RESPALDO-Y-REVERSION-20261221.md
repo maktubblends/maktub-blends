@@ -44,6 +44,10 @@ Cada etapa es un commit en `ajustes-20261211` y se activa en el borrador cambian
 | Auditoría | `44a1d3884d9929e6ddac6d0ff85fad67c117f653` | Carrito (zona de clic en escritorio), filtros sin truncar, popup del Club diferido durante interacciones |
 | 1 | `e1234220af8840ef9fac9688b648d82ed6697747` | Reglas CSS extra del tema publicado pasadas al repositorio (tabla TITANPush oculta, tarjetas relacionadas compactas, barra de categorías y encabezado no fijos en escritorio); el CSS del tema queda solo con 2 `@import` |
 | 2 | `15451301b459f9275fd86b71746640afdd6867e8` | Manrope: 6 `@font-face` variables (200-800, `font-display:swap`) dentro de `maktub-estilos.css`; se quita el `@import` de css2 y el `<link>` inyectado por el diferido (queda `document.fonts.load`). Beneficio medible: neutro (una solicitud de terceros menos); sin regresión |
-| 3 | `203a8fe04599a9d65b78561c5d24ce6ec1d4f170` | Popup del Club: reintento acotado (máx. 45 intentos; 20 s con pestaña oculta; se reinicia solo con un nuevo disparador). **Revisión vigente del borrador** (incluye 1 y 2) |
+| 3 | `203a8fe04599a9d65b78561c5d24ce6ec1d4f170` | Popup del Club: reintento acotado (máx. 45 intentos; 20 s con pestaña oculta; se reinicia solo con un nuevo disparador). **Punto de restauración congelado** (incluye 1 y 2) |
+| 4 | `fd374bbcce238b8c1d1bfad4f537a2203c0c14ba` | Preparación: CSS previo al script (`/*mk-prep-orden*/`, `/*mk-prep-oculto*/`) que ubica la foto de cabecera arriba del recuadro desde el primer pintado. Elimina el CLS intermitente 0,17–0,22. **Revisión vigente del borrador** (hija de `203a8fe`; solo agrega CSS) |
 Ramas `prof-tmp`, `null-tmp`, `bisect-tmp`: solo diagnóstico de medición. No usar nunca en el borrador ni en producción.
 Las reglas extra del CSS publicado (15164673) siguen ahí y son equivalentes a las del repositorio: no hace falta tocarlas mientras no se publique el borrador. Si se publicara el borrador, el CSS del tema ya no las contiene porque viven en `maktub-estilos.css`.
+
+
+**Reversión de la revisión 4:** en el borrador 15168613 reemplazar `fd374bbcce238b8c1d1bfad4f537a2203c0c14ba` por `203a8fe04599a9d65b78561c5d24ce6ec1d4f170` en css_code (1 ocurrencia) y custom_seal_code (2), "Guardar borrador" y verificar los conteos.
