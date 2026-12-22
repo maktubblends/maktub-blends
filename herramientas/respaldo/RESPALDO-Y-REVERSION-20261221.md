@@ -4,13 +4,13 @@
 Tiendanube renombró los temas al eliminar 15109789. Los títulos de abajo son los actuales.
 | Tema | Título actual | Estado | Commit fijado |
 |---|---|---|---|
-| 15164673 | Amazonas - Principal | **Publicado (vigente)** | `b85759954160e041cb7d3c66dc20fd993d81b09c` |
+| 15164673 | Amazonas - Principal | **Publicado (vigente)** | `0e761545f97287811f23dc72b5cf1d6da90902ad` |
 | 15118984 | Amazonas - Borrador de soporte | Respaldo para reversión rápida, no publicado. **Conservar** | `a1fcdf1ca8336c1477415aad51b8af2c9a415082` |
 | 15109789 | (eliminado) | Ya no existe; el commit `433e0eb` sigue en GitHub pero no tiene tema asociado | `433e0eb774ab7af6d403d7e6cdab5a9dc805f48d` |
 
-Historial de revisiones de 15164673: `f443701` (publicada el 21/12) → `fbcefdc` (escala de descuentos de fichas = TITANPush 3/6/10/15 unidades: 3/5/8/10 %) → `86a8fa5` (escala del infusor descartable = TITANPush 5/25/50/100: 5/10/15/20 %) → `354de4d` (aviso del carrito con escalas TITANPush, infusor aparte) → `78692f9` (Preparación: botones «Elegí qué vas a preparar» en 2 columnas en móvil) → `7d95535` (Maktubito: avatar 1,15× y cruz de cierre) → `b857599` (la cruz lo oculta solo mientras la última página vista tenga menos de 30 min; en una visita posterior reaparece; clave localStorage `mk-maktubito-off`). Además, el CSS oculta con `#nube-sdk-slot-after_product_detail_name{display:none!important}` la tabla «Cantidad / Descuento» que dibuja TITANPush bajo el nombre del producto (la promoción sigue activa).
+Historial de revisiones de 15164673: `f443701` (publicada el 21/12) → `fbcefdc` (escala de descuentos de fichas = TITANPush 3/6/10/15 unidades: 3/5/8/10 %) → `86a8fa5` (escala del infusor descartable = TITANPush 5/25/50/100: 5/10/15/20 %; luego ampliada en 0e76154) → `354de4d` (aviso del carrito con escalas TITANPush, infusor aparte) → `78692f9` (Preparación: botones «Elegí qué vas a preparar» en 2 columnas en móvil) → `7d95535` (Maktubito: avatar 1,15× y cruz de cierre) → `b857599` (la cruz lo oculta solo mientras la última página vista tenga menos de 30 min; en una visita posterior reaparece; clave localStorage `mk-maktubito-off`) → `0e76154` (infusor descartable: escala TITANPush 5/25/50/75/100 unidades = 5/10/15/20/25 %, en ficha y aviso del carrito). Además, el CSS oculta con `#nube-sdk-slot-after_product_detail_name{display:none!important}` la tabla «Cantidad / Descuento» que dibuja TITANPush bajo el nombre del producto (la promoción sigue activa).
 
-Huellas actuales de 15164673 (guardadas y publicadas): sello 57.849 caracteres, SHA-256 `bf29056ba1856a40514fee40e1336d18093c75d5e75b53fe293d182701378c42`; CSS 313 caracteres, SHA-256 `657c68e70c17229b44e7a4718a8d3c238befe69c211865210f3ce4bd6ac7edd1`. El sello contiene 2 referencias `maktub-blends@b857599…` (+ la de la imagen del catálogo `e308d48…`) y el CSS 1.
+Huellas actuales de 15164673 (guardadas y publicadas): sello 57.880 caracteres, SHA-256 `fb98084dd31bee16ca09b1ba8a561e284f3230730a09f22544402e8a7ef912bc`; CSS 313 caracteres, SHA-256 `e20310fa0110271c5972f5eba5a3332068c79dcdee6e02ccff67cc0a2780904c`. El sello contiene 2 referencias `maktub-blends@0e76154…` (+ la de la imagen del catálogo `e308d48…`) y el CSS 1.
 
 Huellas históricas de f443701: sello 57.880 caracteres, SHA-256 `3997bfec9837b6ccf12d21040580d26558a2abdafb8ca3feccc6622913a97b3f`; CSS 240 caracteres, SHA-256 `8650fb37670b74a809fc5634b60a3f4efdc863d312d33ae42157d690b73996da`.
 
@@ -22,9 +22,9 @@ Preparación (1720427), Club Maktub (3374491) y Venta mayorista (3374338) sirven
 ## A. Reversión rápida a a1fcdf1 (tema 15118984)
 Compatible con las páginas nativas; no hay que tocar páginas.
 1. Admin > Diseño > Temas: en 15118984 «Amazonas - Borrador de soporte», elegir «Publicar». Efecto inmediato.
-2. Verificar en la tienda que el HTML referencia `maktub-blends@a1fcdf1ca833…` y no `b85759954160…`.
+2. Verificar en la tienda que el HTML referencia `maktub-blends@a1fcdf1ca833…` y no `0e761545f972…`.
 3. Verificar `/preparacion/`, `/club-maktub/` y `/venta-mayorista/` (enlaces/botones), sin recuadros duplicados.
-Nota: a1fcdf1 no incluye la regla CSS que oculta la tabla de TITANPush ni las escalas corregidas; tras revertir, hay que volver a pegar esa regla en el CSS del tema publicado si se quiere mantener oculta. Una reversión intermedia a `f443701` o `fbcefdc` se hace en 15164673 cambiando en el sello (2 apariciones) y en el CSS (1) la sha `b85759954160e041cb7d3c66dc20fd993d81b09c` por la deseada.
+Nota: a1fcdf1 no incluye la regla CSS que oculta la tabla de TITANPush ni las escalas corregidas; tras revertir, hay que volver a pegar esa regla en el CSS del tema publicado si se quiere mantener oculta. Una reversión intermedia a `f443701` o `fbcefdc` se hace en 15164673 cambiando en el sello (2 apariciones) y en el CSS (1) la sha `0e761545f97287811f23dc72b5cf1d6da90902ad` por la deseada.
 
 ## B. Volver a 433e0eb
 Ya no hay tema asociado (15109789 eliminado). Además exigiría restaurar antes el contenido original de las tres páginas (`herramientas/respaldo/paginas/*-editor-20261221.html`). No recomendado.
