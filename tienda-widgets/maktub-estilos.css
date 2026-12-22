@@ -454,3 +454,7 @@ html body details.mk-faq-item~.mk-audit-box .mk-audit-links>a[href*="wa.me"]:not
 
 /*mk-prep-chips-2col*/@media(max-width:767px){html body:not(#mk):not(#mk-typo):not(#mkp) .mk-prep-nav-first .mk-audit-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}html body:not(#mk):not(#mk-typo):not(#mkp) .mk-prep-nav-first .mk-audit-links>a{width:auto!important;min-width:0!important;padding:9px 8px!important;justify-content:center!important;text-align:center!important;white-space:normal!important;line-height:1.2!important}}
 /*mk-cart-hit*/@media(min-width:768px){html body #ajax-cart a.js-toggle-cart{position:static}html body #ajax-cart a.js-toggle-cart::after{content:"";position:absolute;inset:0;z-index:1}}
+/*mk-tema-extra*/#nube-sdk-slot-after_product_detail_name{display:none!important}
+@media(min-width:768px){#related-products .js-product-item-image-container-private div[style]{padding-bottom:75%!important}#related-products .item-description{padding:12px 12px 8px!important}#related-products .js-item-name{margin-bottom:6px!important}#related-products .mk-product-tags{margin-bottom:4px!important}#related-products .mk-save{display:none!important}#related-products .item-actions{margin-bottom:12px!important}}
+@media(min-width:768px){html body.template-category section.js-category-controls,html body.template-search section.js-category-controls{position:static!important;top:auto!important}}
+@media(min-width:768px){html body header.js-head-main{position:static!important;top:auto!important}}
