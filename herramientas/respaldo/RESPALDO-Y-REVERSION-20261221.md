@@ -50,4 +50,12 @@ Ramas `prof-tmp`, `null-tmp`, `bisect-tmp`: solo diagnóstico de medición. No u
 Las reglas extra del CSS publicado (15164673) siguen ahí y son equivalentes a las del repositorio: no hace falta tocarlas mientras no se publique el borrador. Si se publicara el borrador, el CSS del tema ya no las contiene porque viven en `maktub-estilos.css`.
 
 
+## Revisión definitiva congelada: `fd374bbcce238b8c1d1bfad4f537a2203c0c14ba` (2026-12-22, NO publicada)
+Estado verificado del borrador 15168613: `css_code` con 1 referencia a `fd374bb…`; `custom_seal_code` con 2 (longitud 57880, igual a la de `fd374bb`); sin código de diagnóstico activo. Esperando validación del auditor independiente. El borrador no debe publicarse sin autorización expresa.
+
+**Prueba V4 descartada (revertida):** se probó quitar `fade-in` solo del primer banner agregando `f.classList.remove("fade-in");` en el script `mk-hero-priority-v4` del sello (no es un cambio de sha). Medianas, 10 cargas por ancho, base → V4: FCP 390 px 2884→3868 ms, 820 px 2776→3512, 1200 px 2888→3652; LCP 2884→3868, 8208→6536, 7216→6996; duplicados de slide en 1200 px 0→4. Regresión en FCP/LCP móvil y duplicados → revertido (la cadena ya no está en el sello). Para confirmarlo: `f.classList.remove("fade-in")` debe tener 0 apariciones en `custom_seal_code`.
+Ya implementado en la base: `fetchpriority=high` + `loading=eager` para el primer banner del dispositivo, `srcset` asignado desde `data-srcset` sin esperar a Swiper. No modificable desde el tema: la precarga de `<head>` que emite la plataforma apunta a la imagen móvil también en escritorio.
+
+**Regresiones sobre `fd374bb` (vista previa del borrador, sin cambios de código):** popup del Club se muestra y se cierra con «Ahora no»; carrusel avanza; filtros de `/te/` (Sabores Dulces=1, Relajantes=6, orden por precio) idénticos al publicado; carrito: agregar, ver carrito, cantidad 1→2 (subtotal $4.700→$9.400), quitar y carrito vacío; 17 páginas devuelven 200; Nosotros, Mayorista, FAQ, Devolución, Club, Experiencia y Preparación con título, texto e imágenes idénticos al publicado (Contacto, Blog y Rituales difieren solo 4108 caracteres en el texto de scripts inline). Referencia adicional `@e308d489…` en el sello: imagen `cabecera-catalogo.jpg`, no es sha de estilos.
+
 **Reversión de la revisión 4:** en el borrador 15168613 reemplazar `fd374bbcce238b8c1d1bfad4f537a2203c0c14ba` por `203a8fe04599a9d65b78561c5d24ce6ec1d4f170` en css_code (1 ocurrencia) y custom_seal_code (2), "Guardar borrador" y verificar los conteos.
