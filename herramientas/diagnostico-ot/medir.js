@@ -46,13 +46,13 @@ for(let i=0;i<N;i++){
  await pg.goto(url,{waitUntil:'load',timeout:120000}).catch(e=>console.error('goto',e.message));
  await pg.waitForTimeout(5000);
  const m=await cdp.send('Performance.getMetrics');const M=Object.fromEntries(m.metrics.map(x=>[x.name,x.value]));
- const d=await pg.evaluate(()=>({P:window.__P,dom:document.querySelectorAll('*').length,tt:performance.timing.loadEventEnd-performance.timing.navigationStart}));
+ const d=await pg.evaluate(()=>({P:window.__P,TK:window.__TK||[],dom:document.querySelectorAll('*').length,tt:performance.timing.loadEventEnd-performance.timing.navigationStart}));
  let forced=null;
  if(tf){const buf=await br.stopTracing();const ev=JSON.parse(buf.toString()).traceEvents;const agg={};
   for(const e of ev){if((e.name==='Layout'||e.name==='UpdateLayoutTree'||e.name==='RecalculateStyles')&&e.ph==='X'){const st=(e.args&&((e.args.beginData&&e.args.beginData.stackTrace)||(e.args.data&&e.args.data.stackTrace)))||null;if(st&&st.length){const f=st[0];const k=e.name+' '+(f.url||'').split('/').pop()+':'+(f.lineNumber+1)+':'+(f.columnNumber+1)+' '+(f.functionName||'');const a=agg[k]||(agg[k]={n:0,ms:0});a.n++;a.ms+=e.dur/1000}}}
   forced=Object.entries(agg).sort((x,y)=>y[1].ms-x[1].ms).slice(0,25).map(([k,v])=>({k,n:v.n,ms:+v.ms.toFixed(1)}))}
  const fcp=d.P.fcp,end=d.tt+5000;let tbt=0,nlt=0;for(const [s,du] of d.P.lt){if(s>=fcp&&s<=end){tbt+=Math.max(0,du-50);nlt++}}
- out.push({fcp:fcp,lcp:d.P.lcp,cls:+d.P.cls.toFixed(4),tbt:Math.round(tbt),longtasks:nlt,layouts:M.LayoutCount,layoutMs:Math.round(M.LayoutDuration*1000),styles:M.RecalcStyleCount,styleMs:Math.round(M.RecalcStyleDuration*1000),scriptMs:Math.round(M.ScriptDuration*1000),taskMs:Math.round(M.TaskDuration*1000),reqs,kb:Math.round(bytes/1024),dom:d.dom,probe:probe?{mo:d.P.mo,iv:d.P.iv,to:d.P.to}:undefined,forced});
+ out.push({fcp:fcp,lcp:d.P.lcp,cls:+d.P.cls.toFixed(4),tbt:Math.round(tbt),longtasks:nlt,layouts:M.LayoutCount,layoutMs:Math.round(M.LayoutDuration*1000),styles:M.RecalcStyleCount,styleMs:Math.round(M.RecalcStyleDuration*1000),scriptMs:Math.round(M.ScriptDuration*1000),taskMs:Math.round(M.TaskDuration*1000),reqs,kb:Math.round(bytes/1024),dom:d.dom,probe:probe?{mo:d.P.mo,iv:d.P.iv,to:d.P.to,TK:d.TK}:undefined,forced});
  await ctx.close();
 }
 await br.close();
@@ -64,5 +64,7 @@ console.log(`${tag} ${dev} N=${N}`);for(const k of keys)console.log(k.padEnd(10)
 if(probe){const agg={mo:{},iv:{},to:{}};for(const o of out)for(const t of ['mo','iv','to'])for(const [k,v] of Object.entries(o.probe[t])){const a=agg[t][k]||(agg[t][k]={n:[],ms:[],calls:[],fires:[],recs:[],delay:v.delay,t:v.t});a.n.push(v.n);a.ms.push(v.ms);a.calls.push(v.calls||0);a.fires.push(v.fires||0);a.recs.push(v.recs||0)}
  for(const t of ['mo','iv','to']){console.log('\n== '+t.toUpperCase()+' (mediana por carga)');const rows=Object.entries(agg[t]).map(([k,a])=>({k,n:med(a.n),ms:+med(a.ms).toFixed(2),c:med(t==='mo'?a.calls:a.fires),r:med(a.recs),d:a.delay,tg:a.t?Object.keys(a.t).join('|'):''})).sort((x,y)=>y.ms-x.ms).slice(0,t==='to'?12:30);
   for(const r of rows)console.log(`${String(r.ms).padStart(8)} ms  n=${r.n} ${t==='mo'?'cb='+r.c+' rec='+r.r+' '+r.tg:'disp='+r.c+' d='+r.d}  ${r.k}`)}}
+if(probe&&out[0].probe.TK&&out[0].probe.TK.length){const g={};for(const o of out)for(const [tg,ms,src] of o.probe.TK){const k=tg+' '+src.replace(/\s+/g,' ');(g[k]=g[k]||[]).push(ms)}
+ console.log('\n== TAREAS DEL PLANIFICADOR (ms por tarea, mediana; presupuesto 8/12)');for(const [k,v] of Object.entries(g).map(([k,v])=>[k,v]).sort((x,y)=>med(y[1])-med(x[1])).slice(0,22))console.log(String(med(v).toFixed(1)).padStart(8),'ms  x'+v.length+'  '+k)}
 if(out[0].forced){console.log('\n== LAYOUT/ESTILOS FORZADOS (traza, corrida 1)');for(const f of out[0].forced)console.log(`${String(f.ms).padStart(8)} ms  n=${f.n}  ${f.k}`)}
 })();

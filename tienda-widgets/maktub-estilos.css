@@ -211,8 +211,8 @@ html body.template-home .section-brands-home{min-height:336px}
 html:not(.mk-fin) body.template-home section.section-featured-home[data-store="home-products-new"]:not(.mk-v26-panel){min-height:910px}
 }
 @keyframes mk-ph4{to{margin-bottom:0}}
-html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:556px}
-@media(max-width:767px){html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(.mk-first))>[data-store="home-brands"]{margin-bottom:820px}}
+html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(>.mk-first))>[data-store="home-brands"]{margin-bottom:556px}
+@media(max-width:767px){html:not(.mk-fin) body.template-home .js-home-sections-container:not(:has(>.mk-first))>[data-store="home-brands"]{margin-bottom:820px}}
 @media(min-width:768px){html body.template-home #mk-home-reviews{min-height:354px}}
 /* Categoría en pantalla grande: reservar arriba de los productos solo lo que muestra cada categoría (Té: filtro por base; Mate y Tragos: cuestionario) */
 @media(min-width:768px){
