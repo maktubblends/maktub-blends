@@ -1,0 +1,203 @@
+{
+ "tag": "r02d-ctrl",
+ "url": "https://www.maktubblends.com.ar/productos/combo-matero/?rh=3548",
+ "dev": "mobile",
+ "N": 7,
+ "cpu": 4,
+ "net": "slow4g",
+ "off": [],
+ "over": {},
+ "sum": {
+  "fcp": {
+   "med": 1356,
+   "min": 696,
+   "max": 1656
+  },
+  "lcp": {
+   "med": 1356,
+   "min": 776,
+   "max": 1748
+  },
+  "cls": {
+   "med": 0.0183,
+   "min": 0,
+   "max": 0.0183
+  },
+  "tbt": {
+   "med": 507,
+   "min": 273,
+   "max": 768
+  },
+  "longtasks": {
+   "med": 7,
+   "min": 3,
+   "max": 18
+  },
+  "layouts": {
+   "med": 27,
+   "min": 15,
+   "max": 28
+  },
+  "layoutMs": {
+   "med": 150,
+   "min": 56,
+   "max": 220
+  },
+  "styles": {
+   "med": 152,
+   "min": 43,
+   "max": 161
+  },
+  "styleMs": {
+   "med": 1306,
+   "min": 77,
+   "max": 1596
+  },
+  "scriptMs": {
+   "med": 812,
+   "min": 579,
+   "max": 1059
+  },
+  "taskMs": {
+   "med": 3127,
+   "min": 1219,
+   "max": 3730
+  },
+  "reqs": {
+   "med": 46,
+   "min": 41,
+   "max": 47
+  },
+  "kb": {
+   "med": 381,
+   "min": 325,
+   "max": 512
+  },
+  "dom": {
+   "med": 2136,
+   "min": 1804,
+   "max": 2138
+  }
+ },
+ "runs": [
+  {
+   "fcp": 1656,
+   "lcp": 1656,
+   "cls": 0.0183,
+   "tbt": 768,
+   "longtasks": 18,
+   "layouts": 28,
+   "layoutMs": 220,
+   "styles": 161,
+   "styleMs": 1596,
+   "scriptMs": 1059,
+   "taskMs": 3730,
+   "reqs": 46,
+   "kb": 510,
+   "dom": 2138,
+   "forced": null
+  },
+  {
+   "fcp": 696,
+   "lcp": 776,
+   "cls": 0,
+   "tbt": 314,
+   "longtasks": 5,
+   "layouts": 21,
+   "layoutMs": 87,
+   "styles": 57,
+   "styleMs": 77,
+   "scriptMs": 630,
+   "taskMs": 1450,
+   "reqs": 41,
+   "kb": 326,
+   "dom": 1804,
+   "forced": null
+  },
+  {
+   "fcp": 752,
+   "lcp": 804,
+   "cls": 0,
+   "tbt": 339,
+   "longtasks": 5,
+   "layouts": 15,
+   "layoutMs": 56,
+   "styles": 43,
+   "styleMs": 89,
+   "scriptMs": 651,
+   "taskMs": 1369,
+   "reqs": 41,
+   "kb": 325,
+   "dom": 1804,
+   "forced": null
+  },
+  {
+   "fcp": 880,
+   "lcp": 944,
+   "cls": 0,
+   "tbt": 273,
+   "longtasks": 3,
+   "layouts": 18,
+   "layoutMs": 66,
+   "styles": 46,
+   "styleMs": 79,
+   "scriptMs": 579,
+   "taskMs": 1219,
+   "reqs": 41,
+   "kb": 325,
+   "dom": 1804,
+   "forced": null
+  },
+  {
+   "fcp": 1400,
+   "lcp": 1472,
+   "cls": 0.0183,
+   "tbt": 572,
+   "longtasks": 7,
+   "layouts": 27,
+   "layoutMs": 156,
+   "styles": 158,
+   "styleMs": 1330,
+   "scriptMs": 908,
+   "taskMs": 3240,
+   "reqs": 46,
+   "kb": 512,
+   "dom": 2138,
+   "forced": null
+  },
+  {
+   "fcp": 1356,
+   "lcp": 1356,
+   "cls": 0.0183,
+   "tbt": 520,
+   "longtasks": 10,
+   "layouts": 27,
+   "layoutMs": 150,
+   "styles": 152,
+   "styleMs": 1468,
+   "scriptMs": 812,
+   "taskMs": 3277,
+   "reqs": 47,
+   "kb": 381,
+   "dom": 2136,
+   "forced": null
+  },
+  {
+   "fcp": 1636,
+   "lcp": 1748,
+   "cls": 0.0183,
+   "tbt": 507,
+   "longtasks": 10,
+   "layouts": 27,
+   "layoutMs": 157,
+   "styles": 161,
+   "styleMs": 1306,
+   "scriptMs": 822,
+   "taskMs": 3127,
+   "reqs": 46,
+   "kb": 510,
+   "dom": 2138,
+   "forced": null
+  }
+ ]
+}

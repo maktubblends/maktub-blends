@@ -1,0 +1,152 @@
+{
+ "tag": "r02-ctrl",
+ "url": "https://www.maktubblends.com.ar/?pr=2",
+ "dev": "mobile",
+ "N": 4,
+ "cpu": 4,
+ "net": "slow4g",
+ "off": [],
+ "over": {},
+ "sum": {
+  "fcp": {
+   "med": 1452,
+   "min": 1252,
+   "max": 1840
+  },
+  "lcp": {
+   "med": 3298,
+   "min": 3076,
+   "max": 3444
+  },
+  "cls": {
+   "med": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tbt": {
+   "med": 603,
+   "min": 505,
+   "max": 755
+  },
+  "longtasks": {
+   "med": 23,
+   "min": 23,
+   "max": 26
+  },
+  "layouts": {
+   "med": 42.5,
+   "min": 42,
+   "max": 49
+  },
+  "layoutMs": {
+   "med": 174,
+   "min": 165,
+   "max": 205
+  },
+  "styles": {
+   "med": 154.5,
+   "min": 152,
+   "max": 167
+  },
+  "styleMs": {
+   "med": 1439.5,
+   "min": 1364,
+   "max": 1889
+  },
+  "scriptMs": {
+   "med": 904,
+   "min": 866,
+   "max": 987
+  },
+  "taskMs": {
+   "med": 3579.5,
+   "min": 3364,
+   "max": 4213
+  },
+  "reqs": {
+   "med": 43.5,
+   "min": 42,
+   "max": 44
+  },
+  "kb": {
+   "med": 817.5,
+   "min": 816,
+   "max": 820
+  },
+  "dom": {
+   "med": 2794,
+   "min": 2794,
+   "max": 2794
+  }
+ },
+ "runs": [
+  {
+   "fcp": 1840,
+   "lcp": 3444,
+   "cls": 0,
+   "tbt": 600,
+   "longtasks": 23,
+   "layouts": 43,
+   "layoutMs": 205,
+   "styles": 152,
+   "styleMs": 1450,
+   "scriptMs": 900,
+   "taskMs": 3605,
+   "reqs": 44,
+   "kb": 816,
+   "dom": 2794,
+   "forced": null
+  },
+  {
+   "fcp": 1360,
+   "lcp": 3216,
+   "cls": 0,
+   "tbt": 606,
+   "longtasks": 23,
+   "layouts": 42,
+   "layoutMs": 165,
+   "styles": 156,
+   "styleMs": 1429,
+   "scriptMs": 908,
+   "taskMs": 3554,
+   "reqs": 44,
+   "kb": 817,
+   "dom": 2794,
+   "forced": null
+  },
+  {
+   "fcp": 1252,
+   "lcp": 3076,
+   "cls": 0,
+   "tbt": 505,
+   "longtasks": 23,
+   "layouts": 42,
+   "layoutMs": 166,
+   "styles": 153,
+   "styleMs": 1364,
+   "scriptMs": 866,
+   "taskMs": 3364,
+   "reqs": 42,
+   "kb": 818,
+   "dom": 2794,
+   "forced": null
+  },
+  {
+   "fcp": 1544,
+   "lcp": 3380,
+   "cls": 0,
+   "tbt": 755,
+   "longtasks": 26,
+   "layouts": 49,
+   "layoutMs": 182,
+   "styles": 167,
+   "styleMs": 1889,
+   "scriptMs": 987,
+   "taskMs": 4213,
+   "reqs": 43,
+   "kb": 820,
+   "dom": 2794,
+   "forced": null
+  }
+ ]
+}

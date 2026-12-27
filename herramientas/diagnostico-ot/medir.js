@@ -32,8 +32,8 @@ const out=[];
 for(let i=0;i<N;i++){
  const ctx=await br.newContext(dev==='mobile'?{viewport:{width:412,height:823},deviceScaleFactor:1.75,isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36'}:{viewport:{width:1350,height:940}});
  await ctx.addInitScript(init);
- await ctx.route('**/*',r=>{const u=new URL(r.request().url());const f=Object.keys(over).find(k=>u.pathname.endsWith('/'+k));
-  if(f){const b=fs.readFileSync(over[f]);return r.fulfill({status:200,body:b,contentType:f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8',headers:{'access-control-allow-origin':'*'}})}
+ await ctx.route('**/*',r=>{const u=new URL(r.request().url());const f=(over.DOC&&r.request().url()===url&&r.request().resourceType()==='document')?'DOC.html':Object.keys(over).find(k=>u.pathname.endsWith('/'+k));
+  if(f){const b=fs.readFileSync(over[f]);return r.fulfill({status:200,body:b,contentType:f.endsWith('.html')?'text/html; charset=utf-8':f.endsWith('.css')?'text/css; charset=utf-8':'application/javascript; charset=utf-8',headers:{'access-control-allow-origin':'*'}})}
   return r.continue()});
  const pg=await ctx.newPage();const cdp=await ctx.newCDPSession(pg);
  await cdp.send('Performance.enable');

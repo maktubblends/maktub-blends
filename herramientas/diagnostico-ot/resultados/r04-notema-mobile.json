@@ -1,0 +1,188 @@
+{
+ "tag": "r04-notema",
+ "url": "https://www.maktubblends.com.ar/te/?iso=15489",
+ "dev": "mobile",
+ "N": 6,
+ "cpu": 4,
+ "net": "slow4g",
+ "off": [],
+ "over": {
+  "maktub-tema.min.js": "/tmp/ot2/empty.js"
+ },
+ "sum": {
+  "fcp": {
+   "med": 1292,
+   "min": 920,
+   "max": 1604
+  },
+  "lcp": {
+   "med": 1342,
+   "min": 980,
+   "max": 1684
+  },
+  "cls": {
+   "med": 0.0014,
+   "min": 0,
+   "max": 0.0027
+  },
+  "tbt": {
+   "med": 428,
+   "min": 153,
+   "max": 755
+  },
+  "longtasks": {
+   "med": 9,
+   "min": 2,
+   "max": 18
+  },
+  "layouts": {
+   "med": 24.5,
+   "min": 20,
+   "max": 30
+  },
+  "layoutMs": {
+   "med": 91,
+   "min": 52,
+   "max": 154
+  },
+  "styles": {
+   "med": 43,
+   "min": 38,
+   "max": 47
+  },
+  "styleMs": {
+   "med": 692.5,
+   "min": 88,
+   "max": 1479
+  },
+  "scriptMs": {
+   "med": 652.5,
+   "min": 431,
+   "max": 827
+  },
+  "taskMs": {
+   "med": 2091,
+   "min": 1069,
+   "max": 3213
+  },
+  "reqs": {
+   "med": 34,
+   "min": 33,
+   "max": 35
+  },
+  "kb": {
+   "med": 372,
+   "min": 293,
+   "max": 452
+  },
+  "dom": {
+   "med": 2403,
+   "min": 2277,
+   "max": 2529
+  }
+ },
+ "runs": [
+  {
+   "fcp": 1592,
+   "lcp": 1676,
+   "cls": 0.0027,
+   "tbt": 755,
+   "longtasks": 15,
+   "layouts": 29,
+   "layoutMs": 154,
+   "styles": 39,
+   "styleMs": 1479,
+   "scriptMs": 827,
+   "taskMs": 3213,
+   "reqs": 35,
+   "kb": 450,
+   "dom": 2529,
+   "forced": null
+  },
+  {
+   "fcp": 1028,
+   "lcp": 1080,
+   "cls": 0,
+   "tbt": 260,
+   "longtasks": 3,
+   "layouts": 21,
+   "layoutMs": 84,
+   "styles": 47,
+   "styleMs": 127,
+   "scriptMs": 544,
+   "taskMs": 1337,
+   "reqs": 34,
+   "kb": 293,
+   "dom": 2277,
+   "forced": null
+  },
+  {
+   "fcp": 920,
+   "lcp": 980,
+   "cls": 0,
+   "tbt": 153,
+   "longtasks": 2,
+   "layouts": 21,
+   "layoutMs": 55,
+   "styles": 45,
+   "styleMs": 91,
+   "scriptMs": 431,
+   "taskMs": 1069,
+   "reqs": 34,
+   "kb": 293,
+   "dom": 2277,
+   "forced": null
+  },
+  {
+   "fcp": 1024,
+   "lcp": 1056,
+   "cls": 0,
+   "tbt": 227,
+   "longtasks": 4,
+   "layouts": 20,
+   "layoutMs": 52,
+   "styles": 45,
+   "styleMs": 88,
+   "scriptMs": 496,
+   "taskMs": 1205,
+   "reqs": 33,
+   "kb": 294,
+   "dom": 2277,
+   "forced": null
+  },
+  {
+   "fcp": 1556,
+   "lcp": 1604,
+   "cls": 0.0027,
+   "tbt": 596,
+   "longtasks": 14,
+   "layouts": 30,
+   "layoutMs": 110,
+   "styles": 41,
+   "styleMs": 1258,
+   "scriptMs": 761,
+   "taskMs": 2845,
+   "reqs": 34,
+   "kb": 450,
+   "dom": 2529,
+   "forced": null
+  },
+  {
+   "fcp": 1604,
+   "lcp": 1684,
+   "cls": 0.0027,
+   "tbt": 616,
+   "longtasks": 18,
+   "layouts": 28,
+   "layoutMs": 98,
+   "styles": 38,
+   "styleMs": 1385,
+   "scriptMs": 824,
+   "taskMs": 2980,
+   "reqs": 34,
+   "kb": 452,
+   "dom": 2529,
+   "forced": null
+  }
+ ]
+}
