@@ -1,0 +1,4 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
+@import url("https://cdn.jsdelivr.net/gh/maktubblends/maktub-blends@a1fcdf1ca8336c1477415aad51b8af2c9a415082/tienda-widgets/maktub-estilos.css");
