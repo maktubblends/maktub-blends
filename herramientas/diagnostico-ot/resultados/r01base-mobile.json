@@ -1,0 +1,164 @@
+{
+ "tag": "r01base",
+ "url": "https://www.maktubblends.com.ar/?r01=1",
+ "dev": "mobile",
+ "N": 2,
+ "cpu": 4,
+ "net": "slow4g",
+ "off": [],
+ "over": {},
+ "sum": {
+  "fcp": {
+   "med": 1098,
+   "min": 1068,
+   "max": 1128
+  },
+  "lcp": {
+   "med": 1108,
+   "min": 1068,
+   "max": 1148
+  },
+  "cls": {
+   "med": 0,
+   "min": 0,
+   "max": 0
+  },
+  "tbt": {
+   "med": 246.5,
+   "min": 184,
+   "max": 309
+  },
+  "longtasks": {
+   "med": 2.5,
+   "min": 2,
+   "max": 3
+  },
+  "layouts": {
+   "med": 19,
+   "min": 19,
+   "max": 19
+  },
+  "layoutMs": {
+   "med": 70.5,
+   "min": 48,
+   "max": 93
+  },
+  "styles": {
+   "med": 55,
+   "min": 48,
+   "max": 62
+  },
+  "styleMs": {
+   "med": 126,
+   "min": 118,
+   "max": 134
+  },
+  "scriptMs": {
+   "med": 568,
+   "min": 455,
+   "max": 681
+  },
+  "taskMs": {
+   "med": 1334.5,
+   "min": 1064,
+   "max": 1605
+  },
+  "reqs": {
+   "med": 34,
+   "min": 33,
+   "max": 35
+  },
+  "kb": {
+   "med": 307,
+   "min": 307,
+   "max": 307
+  },
+  "dom": {
+   "med": 2218,
+   "min": 2218,
+   "max": 2218
+  }
+ },
+ "runs": [
+  {
+   "fcp": 1068,
+   "lcp": 1068,
+   "cls": 0,
+   "tbt": 309,
+   "longtasks": 3,
+   "layouts": 19,
+   "layoutMs": 93,
+   "styles": 48,
+   "styleMs": 134,
+   "scriptMs": 681,
+   "taskMs": 1605,
+   "reqs": 33,
+   "kb": 307,
+   "dom": 2218,
+   "forced": [
+    {
+     "k": "UpdateLayoutTree ?r01=1:12262:9038 ",
+     "n": 1,
+     "ms": 7.7
+    },
+    {
+     "k": "UpdateLayoutTree ?r01=1:12170:318 ",
+     "n": 1,
+     "ms": 2.7
+    },
+    {
+     "k": "UpdateLayoutTree main.js?ray=a709d9798e1fc6f0:2:29101 IN._b190d9ab9af27dca93ce2ce2",
+     "n": 3,
+     "ms": 2.2
+    },
+    {
+     "k": "UpdateLayoutTree ?r01=1:12357:3559 t",
+     "n": 2,
+     "ms": 1.9
+    },
+    {
+     "k": "UpdateLayoutTree ?r01=1:12357:3795 t",
+     "n": 5,
+     "ms": 1.7
+    },
+    {
+     "k": "UpdateLayoutTree ?r01=1:12262:2244 init",
+     "n": 1,
+     "ms": 1.5
+    },
+    {
+     "k": "Layout ?r01=1:12357:3795 t",
+     "n": 1,
+     "ms": 1.3
+    },
+    {
+     "k": "Layout ?r01=1:12262:9038 ",
+     "n": 1,
+     "ms": 0.5
+    },
+    {
+     "k": "Layout main.js?ray=a709d9798e1fc6f0:2:29101 IN._b190d9ab9af27dca93ce2ce2",
+     "n": 1,
+     "ms": 0.1
+    }
+   ]
+  },
+  {
+   "fcp": 1128,
+   "lcp": 1148,
+   "cls": 0,
+   "tbt": 184,
+   "longtasks": 2,
+   "layouts": 19,
+   "layoutMs": 48,
+   "styles": 62,
+   "styleMs": 118,
+   "scriptMs": 455,
+   "taskMs": 1064,
+   "reqs": 35,
+   "kb": 307,
+   "dom": 2218,
+   "forced": null
+  }
+ ]
+}
